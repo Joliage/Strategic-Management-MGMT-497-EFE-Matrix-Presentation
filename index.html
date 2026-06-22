@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The External Assessment &mdash; Chapter 3 &amp; Assignment 5 | MGMT 497</title>
+<style>
+/* ============================================================
+   DESIGN SYSTEM — "Strategy Field Guide"  |  Theme: VIVID ORANGE #7A5F25
+   ============================================================ */
+:root{
+  --yam:#7A5F25;          /* hero */
+  --yam-bright:#9A7C36;   /* hover / live accent */
+  --yam-deep:#574419;     /* deep burnt — emphasis, borders */
+  --yam-ink:#3C2E10;      /* darkest burnt */
+  --ink:#2A1B10;          /* primary text (warm espresso) */
+  --ink-soft:#6E5746;     /* secondary text */
+  --ink-faint:#A48E7C;    /* tertiary / captions */
+  --paper:#FBF5EC;        /* page field (warm cream-white) */
+  --paper-2:#EDE4C6;      /* panels */
+  --card:#FFFFFF;
+  --line:#E4DBC0;         /* hairline */
+  --line-strong:#D0C49C;
+  --amber:#E29A2C;        /* secondary accent (sparingly) */
+  --good:#1E7A4C;         /* correct */
+  --good-bg:#E7F2EA;
+  --bad:#C0392B;          /* incorrect */
+  --bad-bg:#F8E7E4;
+  --dark:#1A1608;         /* offstage + section slides */
+  --dark-2:#232010;
+  --shadow:0 18px 40px -22px rgba(58,33,10,.45);
+  --shadow-sm:0 8px 20px -14px rgba(58,33,10,.5);
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  /* component palette (9 mission components) */
+  --c1:#7A5F25; --c2:#1E7A4C; --c3:#2D6CB0; --c4:#7A4DB3;
+  --c5:#D98C00; --c6:#C0392B; --c7:#0E8A8A; --c8:#8A6D2F; --c9:#B5447E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--sans);
+  background:
+    radial-gradient(1200px 700px at 50% -10%, #36331C 0%, transparent 60%),
+    var(--dark);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden;
+}
+
+/* ---------- viewport + scaled stage ---------- */
+.viewport{
+  position:fixed; inset:0;
+  display:flex; align-items:center; justify-content:center;
+}
+.stage{
+  width:1280px; height:720px;
+  position:relative;
+  transform-origin:center center;
+  background:var(--paper);
+  box-shadow:0 40px 120px -30px rgba(0,0,0,.7);
+  overflow:hidden;
+  border-radius:6px;
+}
+
+/* ---------- slides ---------- */
+.slide{
+  position:absolute; inset:0;
+  padding:62px 72px 78px;
+  display:none;
+  flex-direction:column;
+  background:var(--paper);
+}
+.slide.active{display:flex}
+.slide.anim > *{opacity:0; transform:translateY(14px); animation:rise .5s cubic-bezier(.2,.7,.2,1) forwards}
+.slide.anim > *:nth-child(1){animation-delay:.02s}
+.slide.anim > *:nth-child(2){animation-delay:.08s}
+.slide.anim > *:nth-child(3){animation-delay:.14s}
+.slide.anim > *:nth-child(4){animation-delay:.20s}
+.slide.anim > *:nth-child(5){animation-delay:.26s}
+.slide.anim > *:nth-child(6){animation-delay:.32s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .slide.anim > *{animation:none;opacity:1;transform:none}
+}
+
+/* ---------- shared type ---------- */
+.kicker{
+  font-size:12.5px; font-weight:800; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--yam); display:flex; align-items:center; gap:10px; margin-bottom:14px;
+}
+.kicker::before{content:""; width:26px; height:3px; background:var(--yam); border-radius:2px; display:inline-block}
+.kicker .lo{color:var(--ink-faint); font-weight:700; letter-spacing:.12em}
+h1.title{font-size:80px; font-weight:800; line-height:.98; letter-spacing:-.02em; color:var(--ink)}
+h2.head{font-size:42px; font-weight:800; line-height:1.04; letter-spacing:-.015em; color:var(--ink); margin-bottom:16px}
+h2.head .accent{color:var(--yam)}
+.lead{font-size:21px; line-height:1.5; color:var(--ink-soft); max-width:62ch}
+p{font-size:18px; line-height:1.55; color:var(--ink-soft)}
+strong{color:var(--ink); font-weight:700}
+.serif{font-family:var(--serif)}
+
+/* ---------- footer / nav ---------- */
+.footer{
+  position:absolute; left:0; right:0; bottom:0; height:46px;
+  display:flex; align-items:center; gap:16px;
+  padding:0 24px; z-index:30;
+  background:linear-gradient(to top, rgba(251,245,236,.96), rgba(251,245,236,0));
+}
+.brandmark{font-size:12px; font-weight:800; letter-spacing:.08em; color:var(--yam-deep); white-space:nowrap}
+.brandmark span{color:var(--ink-faint); font-weight:600}
+.progress{flex:1; height:5px; background:var(--line); border-radius:3px; overflow:hidden}
+.progress .bar{height:100%; width:0; background:linear-gradient(90deg,var(--yam),var(--yam-bright)); border-radius:3px; transition:width .35s ease}
+.counter{font-size:12.5px; font-weight:800; color:var(--ink); letter-spacing:.04em; white-space:nowrap; min-width:62px; text-align:right}
+.counter b{color:var(--yam)}
+.navbtns{display:flex; gap:7px}
+.navbtns button, .iconbtn{
+  width:30px; height:30px; border-radius:8px; border:1.5px solid var(--line-strong);
+  background:var(--card); color:var(--ink); font-size:15px; cursor:pointer; line-height:1;
+  display:flex; align-items:center; justify-content:center; transition:.16s;
+}
+.navbtns button:hover, .iconbtn:hover{background:var(--yam); color:#fff; border-color:var(--yam)}
+.navbtns button:disabled{opacity:.32; cursor:default; background:var(--card); color:var(--ink); border-color:var(--line)}
+:focus-visible{outline:3px solid var(--yam-bright); outline-offset:2px; border-radius:4px}
+
+/* shared footer dark variant (toggled by JS on dark slides) */
+.footer.dark{background:linear-gradient(to top, rgba(22,13,4,.95), rgba(22,13,4,0))}
+.footer.dark .brandmark{color:var(--yam-bright)}
+.footer.dark .brandmark span{color:rgba(244,232,216,.5)}
+.footer.dark .progress{background:rgba(244,232,216,.18)}
+.footer.dark .counter{color:#EDE4C6}
+.footer.dark .navbtns button, .footer.dark .iconbtn{background:transparent; color:#EDE4C6; border-color:rgba(244,232,216,.35)}
+.footer.dark .navbtns button:hover, .footer.dark .iconbtn:hover{background:var(--yam-bright); border-color:var(--yam-bright); color:#fff}
+.footer.dark .navbtns button:disabled{opacity:.3; background:transparent; color:#EDE4C6}
+.stamp.dark{color:rgba(244,232,216,.45)} .stamp.dark b{color:var(--yam-bright)}
+
+/* ---------- page number stamp (top right) ---------- */
+.stamp{position:absolute; top:34px; right:40px; font-size:13px; font-weight:800; color:var(--ink-faint); letter-spacing:.06em; z-index:5}
+.stamp b{color:var(--yam)}
+
+/* =========================================================
+   TITLE SLIDE
+   ========================================================= */
+.slide--title{justify-content:center; background:
+   linear-gradient(135deg,#FBF8EC 0%, #EFE7CC 100%);
+   overflow:hidden;}
+.title-grid{position:relative; z-index:2}
+.title-tag{display:inline-flex; align-items:center; gap:9px; background:var(--ink); color:#EFE7CC;
+  font-size:12.5px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; padding:8px 15px; border-radius:30px; margin-bottom:24px}
+.title-tag i{width:7px; height:7px; border-radius:50%; background:var(--yam); display:inline-block; font-style:normal}
+h1.title .l2{display:block; color:var(--yam)}
+.title-sub{margin-top:22px; font-size:20px; color:var(--ink-soft); max-width:54ch; line-height:1.5}
+.title-meta{margin-top:30px; display:flex; gap:30px; flex-wrap:wrap}
+.title-meta .m{border-left:3px solid var(--yam); padding-left:13px}
+.title-meta .m .k{font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint)}
+.title-meta .m .v{font-size:16px; font-weight:700; color:var(--ink); margin-top:3px}
+.title-orb{position:absolute; right:-160px; top:-120px; width:620px; height:620px; border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, var(--yam-bright), var(--yam) 45%, var(--yam-deep) 100%);
+  opacity:.14; filter:blur(2px); z-index:1}
+.title-rings{position:absolute; right:60px; bottom:-180px; width:460px; height:460px; z-index:1; opacity:.5}
+.title-rings circle{fill:none; stroke:var(--yam); stroke-opacity:.25}
+
+/* =========================================================
+   SECTION DIVIDER (dark)
+   ========================================================= */
+.slide--section{background:
+   radial-gradient(900px 600px at 78% 30%, #46421F 0%, transparent 60%),
+   linear-gradient(160deg,#201D0E,#15120A);
+   justify-content:center; color:#EDE4C6}
+.slide--section .kicker{color:var(--yam-bright)}
+.slide--section .kicker::before{background:var(--yam-bright)}
+.sec-num{font-size:150px; font-weight:800; line-height:.8; color:transparent;
+  -webkit-text-stroke:2px rgba(230,219,172,.55); letter-spacing:-.03em; margin-bottom:6px}
+.slide--section h2{font-size:58px; font-weight:800; color:#FBF1E2; line-height:1.02; letter-spacing:-.02em; max-width:20ch}
+.slide--section .sec-sub{margin-top:18px; font-size:20px; color:#D8C3A8; max-width:58ch; line-height:1.5}
+.slide--section .stamp{color:rgba(244,232,216,.4)}
+.slide--section .footer{background:linear-gradient(to top, rgba(22,13,4,.95), rgba(22,13,4,0))}
+.slide--section .brandmark{color:var(--yam-bright)}
+.slide--section .brandmark span{color:rgba(244,232,216,.5)}
+.slide--section .progress{background:rgba(244,232,216,.18)}
+.slide--section .navbtns button, .slide--section .iconbtn{background:transparent; color:#EDE4C6; border-color:rgba(244,232,216,.35)}
+.slide--section .navbtns button:hover{background:var(--yam-bright); border-color:var(--yam-bright); color:#fff}
+.slide--section .counter{color:#EDE4C6}
+
+/* =========================================================
+   CONTENT BUILDING BLOCKS
+   ========================================================= */
+.body-wrap{flex:1; min-height:0; display:flex; flex-direction:column}
+.two-col{display:grid; grid-template-columns:1fr 1fr; gap:30px; flex:1; min-height:0}
+.two-col.wide-left{grid-template-columns:1.25fr 1fr}
+.two-col.wide-right{grid-template-columns:1fr 1.3fr}
+
+.card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 24px; box-shadow:var(--shadow-sm)}
+.card.flush{padding:0; overflow:hidden}
+.panel{background:var(--paper-2); border:1px solid var(--line); border-radius:14px; padding:22px 24px}
+.panel-yam{background:linear-gradient(150deg,var(--yam),var(--yam-deep)); color:#FCEFE0; border:none; border-radius:14px; padding:24px 26px; box-shadow:var(--shadow)}
+.panel-yam h3{color:#fff} .panel-yam p, .panel-yam li{color:#FBE6D2}
+.panel-ink{background:var(--ink); color:#F2E6D6; border-radius:14px; padding:24px 26px}
+
+h3.sub{font-size:15px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--yam-deep); margin-bottom:12px}
+h3.subdark{color:var(--yam-bright)}
+
+/* feature list */
+ul.feat{list-style:none; display:flex; flex-direction:column; gap:12px}
+ul.feat li{display:flex; gap:12px; font-size:17px; line-height:1.45; color:var(--ink-soft)}
+ul.feat li b{color:var(--ink)}
+ul.feat li .ic{flex:none; width:26px; height:26px; border-radius:8px; background:var(--yam); color:#fff; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; margin-top:1px}
+
+/* numbered objective grid */
+.obj-grid{display:grid; grid-template-columns:1fr 1fr; gap:13px 26px; flex:1; align-content:center}
+.obj{display:flex; gap:14px; align-items:flex-start}
+.obj .n{flex:none; font-family:var(--serif); font-size:30px; font-weight:800; color:var(--yam); line-height:1; width:54px}
+.obj .t{font-size:16.5px; line-height:1.36; color:var(--ink); padding-top:5px}
+.obj .t b{display:block; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:2px; font-weight:800}
+
+/* stat row */
+.stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:6px}
+.stat{background:var(--card); border:1px solid var(--line); border-radius:13px; padding:18px 20px; text-align:left}
+.stat .big{font-size:46px; font-weight:800; color:var(--yam); line-height:1; letter-spacing:-.02em}
+.stat .lbl{font-size:14.5px; color:var(--ink-soft); margin-top:7px; line-height:1.35}
+
+/* pills / chips */
+.chips{display:flex; flex-wrap:wrap; gap:9px}
+.chip{font-size:14px; font-weight:700; padding:8px 14px; border-radius:30px; background:var(--paper-2); border:1.5px solid var(--line-strong); color:var(--ink)}
+.chip.on{background:var(--yam); border-color:var(--yam); color:#fff}
+
+/* quote slide */
+.slide--quote{justify-content:center; background:linear-gradient(135deg,#FBF8EC,#EFE7CC)}
+.bigquote{font-family:var(--serif); font-size:40px; line-height:1.25; color:var(--ink); font-style:italic; max-width:24ch; position:relative}
+.bigquote .mark{font-size:120px; color:var(--yam); opacity:.25; position:absolute; left:-14px; top:-66px; font-family:var(--serif)}
+.quote-by{margin-top:26px; font-size:16px; font-weight:800; letter-spacing:.06em; color:var(--yam-deep); text-transform:uppercase}
+.quote-by span{display:block; text-transform:none; letter-spacing:0; font-weight:600; color:var(--ink-faint); margin-top:4px; font-size:15px}
+
+/* tables */
+.tbl{width:100%; border-collapse:collapse; font-size:15.5px}
+.tbl th{background:var(--ink); color:#F2E6D6; text-align:left; padding:11px 16px; font-weight:700; font-size:13px; letter-spacing:.05em; text-transform:uppercase}
+.tbl th:first-child{border-top-left-radius:10px} .tbl th:last-child{border-top-right-radius:10px}
+.tbl td{padding:11px 16px; border-bottom:1px solid var(--line); color:var(--ink-soft); vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:nth-child(even) td{background:var(--paper)}
+.tbl td b{color:var(--ink)}
+.tag-ok{display:inline-block; font-size:12px; font-weight:800; color:var(--good); background:var(--good-bg); padding:2px 9px; border-radius:20px}
+.tag-no{display:inline-block; font-size:12px; font-weight:800; color:var(--bad); background:var(--bad-bg); padding:2px 9px; border-radius:20px}
+
+/* example statement card */
+.exq{background:var(--paper-2); border-left:4px solid var(--yam); border-radius:0 12px 12px 0; padding:16px 20px; font-family:var(--serif); font-style:italic; font-size:18px; color:var(--ink); line-height:1.45}
+.exq .co{display:block; font-family:var(--sans); font-style:normal; font-weight:800; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--yam-deep); margin-bottom:7px}
+
+/* =========================================================
+   TOOL FRAME (the "apps")
+   ========================================================= */
+.toolframe{flex:1; min-height:0; display:flex; flex-direction:column; background:var(--card);
+  border:1px solid var(--line-strong); border-radius:16px; overflow:hidden; box-shadow:var(--shadow)}
+.tool-top{display:flex; align-items:center; gap:12px; padding:12px 18px; background:linear-gradient(180deg,#232010,#1C190A); color:#EDE4C6; flex:none}
+.tool-top .dots{display:flex; gap:6px}
+.tool-top .dots i{width:11px; height:11px; border-radius:50%; display:inline-block}
+.dots i:nth-child(1){background:#E06A4A} .dots i:nth-child(2){background:#E2A93D} .dots i:nth-child(3){background:#5BB97E}
+.tool-top .tname{font-size:14px; font-weight:800; letter-spacing:.03em}
+.tool-top .tbadge{margin-left:auto; font-size:10.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+  background:var(--yam); color:#fff; padding:4px 11px; border-radius:20px}
+.tool-body{flex:1; min-height:0; padding:20px 24px; overflow:auto; display:flex; flex-direction:column}
+.tool-hint{font-size:13.5px; color:var(--ink-faint); margin-bottom:14px; display:flex; align-items:center; gap:8px}
+.tool-hint b{color:var(--yam-deep)}
+
+/* controls */
+.btn{font-family:var(--sans); font-size:14.5px; font-weight:700; padding:10px 18px; border-radius:10px; border:1.5px solid var(--yam);
+  background:var(--yam); color:#fff; cursor:pointer; transition:.16s}
+.btn:hover{background:var(--yam-deep); border-color:var(--yam-deep)}
+.btn.ghost{background:transparent; color:var(--yam-deep)}
+.btn.ghost:hover{background:var(--paper-2); color:var(--yam-deep)}
+.btn.sm{font-size:13px; padding:7px 13px}
+.btn.dark{background:var(--ink); border-color:var(--ink)} .btn.dark:hover{background:#363018}
+select, input[type=text], textarea{font-family:var(--sans); font-size:15px; color:var(--ink); background:var(--paper);
+  border:1.5px solid var(--line-strong); border-radius:10px; padding:10px 13px; width:100%}
+select:focus, input:focus, textarea:focus{outline:none; border-color:var(--yam); background:#fff}
+textarea{resize:none; line-height:1.5}
+label.fld{display:block; font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:6px}
+
+/* toggle option (for self-assessment) */
+.optrow{display:flex; flex-direction:column; gap:9px}
+.opt{display:flex; align-items:center; gap:13px; padding:11px 14px; border:1.5px solid var(--line-strong); border-radius:11px;
+  background:var(--paper); cursor:pointer; transition:.14s; user-select:none}
+.opt:hover{border-color:var(--yam); background:#fff}
+.opt.on{border-color:var(--yam); background:#F7F1DC}
+.opt .box{flex:none; width:24px; height:24px; border-radius:7px; border:2px solid var(--line-strong); background:#fff;
+  display:flex; align-items:center; justify-content:center; color:#fff; font-weight:900; font-size:14px; transition:.14s}
+.opt.on .box{background:var(--yam); border-color:var(--yam)}
+.opt .lab{font-size:15px; color:var(--ink); line-height:1.3}
+.opt .lab b{display:block; font-size:12px; color:var(--ink-faint); font-weight:700; margin-top:2px}
+
+/* scoredial */
+.dial{display:flex; align-items:center; gap:18px}
+.dial svg{flex:none}
+.dial .ring-bg{stroke:var(--line); stroke-width:11; fill:none}
+.dial .ring-fg{stroke:var(--yam); stroke-width:11; fill:none; stroke-linecap:round; transition:stroke-dashoffset .5s ease, stroke .3s}
+.dial .num{font-size:34px; font-weight:800; fill:var(--ink)}
+.dial .den{font-size:14px; font-weight:700; fill:var(--ink-faint)}
+.verdict{font-size:15px; line-height:1.45; color:var(--ink-soft)}
+.verdict .v-title{font-size:18px; font-weight:800; color:var(--ink); display:block; margin-bottom:5px}
+
+/* meter bar */
+.meter{height:12px; background:var(--line); border-radius:8px; overflow:hidden; margin-top:8px}
+.meter .fill{height:100%; width:0; background:linear-gradient(90deg,var(--yam),var(--yam-bright)); transition:width .4s ease}
+.meter.green .fill{background:linear-gradient(90deg,var(--good),#3da06a)}
+.meter.red .fill{background:linear-gradient(90deg,var(--bad),#d4604f)}
+
+/* component legend chips */
+.legend{display:flex; flex-wrap:wrap; gap:7px}
+.lchip{font-size:11.5px; font-weight:800; padding:4px 10px; border-radius:20px; color:#fff; display:inline-flex; align-items:center; gap:5px; opacity:.4; transition:.2s}
+.lchip.lit{opacity:1}
+.lchip .dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.7)}
+
+/* segmented highlighted statement */
+.segtext{font-size:18px; line-height:1.85; color:var(--ink)}
+.seg{padding:2px 4px; border-radius:5px; transition:.25s; position:relative}
+.seg.tagged{color:#fff; font-weight:600}
+/* SCSU live highlight toggle */
+#sc-new-mission .cseg{transition:color .25s, background .25s; border-radius:4px; padding:0 2px}
+#sc-new-mission.hl .cc1{color:var(--c1); font-weight:700} #sc-new-mission.hl .cc2{color:var(--c2); font-weight:700}
+#sc-new-mission.hl .cc3{color:var(--c3); font-weight:700} #sc-new-mission.hl .cc4{color:var(--c4); font-weight:700}
+#sc-new-mission.hl .cc5{color:var(--c5); font-weight:700} #sc-new-mission.hl .cc6{color:var(--c6); font-weight:700}
+#sc-new-mission.hl .cc7{color:var(--c7); font-weight:700} #sc-new-mission.hl .cc8{color:var(--c8); font-weight:700}
+#sc-new-mission.hl .cc9{color:var(--c9); font-weight:700}
+
+/* mc question */
+.mcq .q{font-family:var(--serif); font-style:italic; font-size:21px; line-height:1.4; color:var(--ink); background:var(--paper-2);
+  border-left:4px solid var(--yam); padding:16px 20px; border-radius:0 12px 12px 0; margin-bottom:16px}
+.mc-opts{display:grid; grid-template-columns:1fr 1fr; gap:11px}
+.mc-opt{padding:13px 16px; border:1.5px solid var(--line-strong); border-radius:11px; background:var(--paper); cursor:pointer;
+  font-size:15.5px; font-weight:600; color:var(--ink); text-align:left; transition:.14s}
+.mc-opt:hover{border-color:var(--yam); background:#fff}
+.mc-opt.correct{border-color:var(--good); background:var(--good-bg); color:var(--good)}
+.mc-opt.wrong{border-color:var(--bad); background:var(--bad-bg); color:var(--bad)}
+.mc-opt:disabled{cursor:default}
+.scorebar{display:flex; align-items:center; gap:14px; margin-bottom:14px}
+.scorebar .sc{font-size:13px; font-weight:800; color:var(--ink); background:var(--paper-2); border:1.5px solid var(--line); padding:6px 13px; border-radius:20px}
+.scorebar .sc b{color:var(--yam)}
+.feedline{font-size:15px; font-weight:700; min-height:22px; margin-top:13px}
+.feedline.ok{color:var(--good)} .feedline.no{color:var(--bad)}
+
+/* ranking rows */
+.ranklist{display:flex; flex-direction:column; gap:7px}
+.rankrow{display:flex; align-items:center; gap:12px; padding:9px 13px; border:1.5px solid var(--line-strong); border-radius:11px; background:var(--paper); transition:.2s}
+.rankrow .pos{flex:none; width:30px; height:30px; border-radius:8px; background:var(--ink); color:#fff; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center}
+.rankrow .nm{flex:1; font-size:15.5px; font-weight:700; color:var(--ink)}
+.rankrow .arrows{display:flex; flex-direction:column; gap:2px}
+.rankrow .arrows button{width:26px; height:18px; border:none; background:var(--paper-2); border-radius:5px; cursor:pointer; color:var(--ink); font-size:11px; line-height:1}
+.rankrow .arrows button:hover{background:var(--yam); color:#fff}
+.rankrow.top3{border-color:var(--yam); background:#F7F1DC}
+.rankrow.top3 .pos{background:var(--yam)}
+.rankrow .badge{font-size:11px; font-weight:800; color:var(--good); background:var(--good-bg); padding:3px 8px; border-radius:14px}
+.rankrow .badge.miss{color:var(--bad); background:var(--bad-bg)}
+
+/* report card */
+.report{display:flex; flex-direction:column; gap:10px}
+.rcrow{display:flex; align-items:center; gap:13px; padding:12px 15px; border:1.5px solid var(--line); border-radius:11px; background:var(--paper)}
+.rcrow .rcic{flex:none; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:900; color:#fff; font-size:15px}
+.rcrow.pass .rcic{background:var(--good)} .rcrow.fail .rcic{background:var(--bad)} .rcrow.info .rcic{background:var(--ink-faint)}
+.rcrow .rctxt{flex:1; font-size:15px; color:var(--ink)}
+.rcrow .rctxt b{display:block; font-size:12.5px; color:var(--ink-faint); font-weight:700; margin-top:1px}
+.rcrow .rcval{font-size:18px; font-weight:800; color:var(--ink)}
+.gradebadge{display:inline-flex; flex-direction:column; align-items:center; justify-content:center; width:96px; height:96px; border-radius:18px;
+  background:linear-gradient(150deg,var(--yam),var(--yam-deep)); color:#fff; box-shadow:var(--shadow)}
+.gradebadge .g{font-size:40px; font-weight:800; line-height:1} .gradebadge .gl{font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; opacity:.9; margin-top:3px}
+
+/* model explorer */
+.model{display:grid; grid-template-rows:auto 1fr auto; gap:9px; height:100%}
+.model .band{padding:9px; border-radius:9px; text-align:center; font-size:12.5px; font-weight:800; letter-spacing:.04em; color:#fff; cursor:pointer; border:none; transition:.16s; background:#8A6D2F}
+.model .band:hover{filter:brightness(1.08)}
+.model .row{display:grid; grid-template-columns:repeat(7,1fr); gap:9px; align-items:stretch}
+.model .mbox{border:none; border-radius:10px; padding:10px 8px; color:#fff; cursor:pointer; font-size:12.5px; font-weight:700; line-height:1.2;
+  display:flex; flex-direction:column; justify-content:center; gap:3px; transition:.16s; text-align:center; min-height:88px}
+.model .mbox:hover{transform:translateY(-2px); box-shadow:var(--shadow-sm)}
+.model .mbox .ch{font-size:10px; font-weight:800; opacity:.85; letter-spacing:.05em}
+.model .mbox.here{outline:3px solid #fff; box-shadow:0 0 0 3px var(--yam)}
+.model .mbox.dim{opacity:.92}
+.mx-info{background:var(--paper-2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; min-height:104px}
+.mx-info .mt{font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--yam-deep)}
+.mx-info h4{font-size:19px; color:var(--ink); margin:3px 0 6px}
+.mx-info p{font-size:14.5px; line-height:1.45}
+
+/* builder grid */
+.build-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:11px}
+.bfield label{font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); display:flex; align-items:center; gap:6px; margin-bottom:5px}
+.bfield label .num{width:18px; height:18px; border-radius:5px; background:var(--yam); color:#fff; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center}
+.bfield input{font-size:13.5px; padding:8px 11px}
+.assembled{background:var(--paper-2); border:1px solid var(--line); border-radius:12px; padding:16px 18px; font-family:var(--serif); font-size:17px; line-height:1.55; color:var(--ink); min-height:90px}
+.assembled .ph{color:var(--ink-faint); font-style:italic}
+
+/* tabs */
+.tabs{display:flex; gap:8px; margin-bottom:16px}
+.tab{font-size:14px; font-weight:800; padding:9px 20px; border-radius:10px 10px 0 0; border:1.5px solid var(--line-strong); border-bottom:none;
+  background:var(--paper-2); color:var(--ink-soft); cursor:pointer}
+.tab.on{background:var(--yam); color:#fff; border-color:var(--yam)}
+
+/* compare cols */
+.cmp{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.cmp .ccol{border:1.5px solid var(--line); border-radius:12px; overflow:hidden}
+.cmp .ccap{padding:9px 15px; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#fff}
+.cmp .ccap.old{background:var(--ink-faint)} .cmp .ccap.new{background:var(--yam)}
+.cmp .cbody{padding:15px 17px; font-family:var(--serif); font-size:16px; line-height:1.5; color:var(--ink); font-style:italic}
+
+/* misc utility */
+.spacer{flex:1}
+.row{display:flex; gap:12px; align-items:center}
+.row.wrap{flex-wrap:wrap}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}
+.center{text-align:center}
+.divider{height:1px; background:var(--line); margin:14px 0}
+.note{font-size:13px; color:var(--ink-faint); line-height:1.45}
+.kbd{font-family:var(--sans); font-size:12px; font-weight:700; background:var(--paper-2); border:1px solid var(--line-strong); border-bottom-width:2px; border-radius:6px; padding:2px 7px; color:var(--ink)}
+
+/* intro hint overlay */
+.hint-toast{position:absolute; bottom:58px; left:50%; transform:translateX(-50%); z-index:40;
+  background:var(--ink); color:#EDE4C6; font-size:13.5px; font-weight:600; padding:10px 18px; border-radius:30px; box-shadow:var(--shadow);
+  display:flex; align-items:center; gap:10px; animation:fadehint 6s forwards}
+.hint-toast b{color:var(--yam-bright)}
+@keyframes fadehint{0%,80%{opacity:1}100%{opacity:0; visibility:hidden}}
+
+/* too-small fallback note */
+.rotate-note{display:none}
+
+/* ============================================================
+   CHAPTER 3 ADD-ONS (matrices, forces, quadrant, sliders)
+   ============================================================ */
+/* component palette tuned to the 5 external-force categories */
+:root{
+  --eco:#7A5F25;   /* economic */
+  --scde:#1E7A4C;  /* social/cultural/demo/env */
+  --pol:#2D6CB0;   /* political/legal/gov */
+  --tech:#7A4DB3;  /* technological */
+  --comp:#C98A00;  /* competitive */
+}
+/* range sliders */
+input[type=range]{-webkit-appearance:none; appearance:none; width:100%; height:6px; border-radius:6px;
+  background:var(--line); outline:none; cursor:pointer; margin:7px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; appearance:none; width:20px; height:20px; border-radius:50%;
+  background:var(--yam); border:3px solid #fff; box-shadow:var(--shadow-sm); cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px; height:18px; border-radius:50%; background:var(--yam); border:3px solid #fff; cursor:pointer}
+
+/* matrices (EFE + CPM) */
+.matrix{width:100%; border-collapse:collapse; font-size:13px}
+.matrix th{background:var(--ink); color:#F2E6D6; padding:7px 9px; font-weight:700; font-size:10.5px; letter-spacing:.03em; text-transform:uppercase; text-align:center}
+.matrix th.lf{text-align:left}
+.matrix td{padding:5px 9px; border-bottom:1px solid var(--line); color:var(--ink); vertical-align:middle; text-align:center}
+.matrix td.lf{text-align:left; line-height:1.28; font-size:12.5px}
+.matrix tr.band td{background:var(--paper-2); font-weight:800; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; text-align:left; padding:6px 9px}
+.matrix tr.band.opp td{color:var(--good)} .matrix tr.band.thr td{color:var(--bad)}
+.matrix tr.tot td{background:var(--ink); color:#fff; font-weight:800; font-size:13.5px; border:none}
+.matrix tr.tot td.lf{color:#fff}
+.matrix input.win{width:60px; text-align:center; padding:4px 5px; font-size:12.5px; font-weight:700; border-radius:7px}
+.matrix select.rin{width:54px; padding:4px 3px; font-size:12.5px; text-align:center; border-radius:7px}
+.matrix .wscore{font-weight:800; color:var(--yam-deep); font-size:13.5px}
+.matrix .winner{background:#F7F1DC !important}
+.sumbar{display:flex; align-items:center; gap:10px; margin:11px 0 4px; flex-wrap:wrap}
+.sumchip{font-size:12.5px; font-weight:800; padding:6px 13px; border-radius:20px; border:1.5px solid}
+.sumchip.ok{color:var(--good); background:var(--good-bg); border-color:var(--good)}
+.sumchip.bad{color:var(--bad); background:var(--bad-bg); border-color:var(--bad)}
+.sumchip.neutral{color:var(--ink); background:var(--paper-2); border-color:var(--line-strong)}
+
+/* external forces explorer */
+.fwheel{display:grid; grid-template-columns:repeat(5,1fr); gap:9px}
+.fwbtn{border:none; border-radius:12px; padding:12px 8px; color:#fff; cursor:pointer; text-align:center; font-weight:800; font-size:12.5px;
+  line-height:1.18; transition:.16s; min-height:80px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px}
+.fwbtn .ic{font-size:23px; line-height:1}
+.fwbtn:hover{transform:translateY(-2px); box-shadow:var(--shadow-sm)}
+.fwbtn.sel{outline:3px solid #fff; box-shadow:0 0 0 3px var(--yam-deep)}
+.finfo{background:var(--paper-2); border:1px solid var(--line); border-radius:13px; padding:16px 20px; margin-top:13px; min-height:188px}
+.finfo h4{font-size:19px; color:var(--ink); margin-bottom:3px}
+.finfo .ftag{font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase}
+.finfo .fcols{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:12px}
+.finfo .fcap{font-size:11.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin-bottom:6px}
+.finfo .fcap.o{color:var(--good)} .finfo .fcap.t{color:var(--bad)}
+.finfo ul{list-style:none; display:flex; flex-direction:column; gap:6px}
+.finfo li{font-size:13.5px; color:var(--ink-soft); padding-left:17px; position:relative; line-height:1.38}
+.finfo li::before{content:""; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:50%}
+.finfo li.o::before{background:var(--good)} .finfo li.t::before{background:var(--bad)}
+.finfo li b{color:var(--ink)}
+
+/* five forces analyzer */
+.fsliders{display:flex; flex-direction:column; gap:12px}
+.fsrow{display:grid; grid-template-columns:1.15fr 1.35fr 112px; gap:14px; align-items:center}
+.fsrow .fsl{font-size:13.5px; font-weight:700; color:var(--ink); line-height:1.22}
+.fsrow .fsl b{display:block; font-size:11px; color:var(--ink-faint); font-weight:700}
+.fsrow .fsval{font-size:12.5px; font-weight:800; text-align:right; color:var(--yam-deep)}
+.attract{display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:12px}
+.attract .ascore{font-size:52px; font-weight:800; line-height:1; letter-spacing:-.02em}
+
+/* weights-by-ratings quadrant */
+.quad{display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:11px; flex:1; min-height:0}
+.qcell{border:1.5px dashed var(--line-strong); border-radius:12px; padding:13px 15px; display:flex; flex-direction:column; gap:7px; background:var(--paper); transition:.2s; cursor:pointer; position:relative}
+.qcell:hover{border-color:var(--yam); background:#fff}
+.qcell .qh{font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-faint)}
+.qcell .qsub{font-size:13px; font-weight:700; color:var(--ink)}
+.qcell .qd{font-size:13px; color:var(--ink-soft); line-height:1.4; display:none}
+.qcell.lit{border-style:solid; border-color:var(--yam); background:#F7F1DC}
+.qcell.lit .qd{display:block}
+.qcell .qfreq{font-size:11px; font-weight:800; padding:2px 9px; border-radius:14px; align-self:flex-start; display:none}
+.qcell.lit .qfreq{display:inline-block}
+.qaxis{display:flex; align-items:center; gap:8px; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint)}
+
+/* horizontal interpret gauge */
+.gauge{position:relative; height:34px; border-radius:18px; overflow:hidden; margin:14px 0;
+  background:linear-gradient(90deg,#C0392B 0%, #E29A2C 50%, #1E7A4C 100%)}
+.gauge .needle{position:absolute; top:-5px; width:5px; height:44px; background:var(--ink); border-radius:3px; transition:left .4s ease; box-shadow:0 0 0 2px #fff}
+.gauge-scale{display:flex; justify-content:space-between; font-size:11px; font-weight:700; color:var(--ink-faint)}
+.gauge-mid{position:absolute; left:50%; top:0; bottom:0; width:2px; background:rgba(255,255,255,.6)}
+/* ============ TAN #E6DBAC THEME OVERRIDES ============ */
+:root{ --tan:#E6DBAC; --tan-soft:#F2EACB; --tan-deep:#7A5F25; }
+body{ background:linear-gradient(160deg,#EAE0B8 0%, #E6DBAC 45%, #D9CC97 100%) fixed; }
+.stage{ border:1px solid rgba(60,46,16,.14); }
+.slide--section .kicker{ color:var(--tan); } .slide--section .kicker::before{ background:var(--tan); }
+.slide--section h2{ color:var(--tan-soft); }
+.slide--section .brandmark, .footer.dark .brandmark{ color:var(--tan); }
+.slide--section .counter, .footer.dark .counter{ color:#F2EACB; }
+.stamp.dark b, .footer.dark .counter b{ color:var(--tan); }
+.sec-num{ -webkit-text-stroke-color:rgba(230,219,172,.6); }
+.title-orb{ background:radial-gradient(circle at 35% 35%, var(--tan), #C7B36A 45%, #7A5F25 100%); opacity:.28; }
+.title-rings circle{ stroke:#A98F44; stroke-opacity:.30; }
+.title-tag i{ background:var(--tan); }
+</style>
+</head>
+<body>
+<div class="viewport">
+  <div class="stage" id="stage">
+
+<!-- 01 · TITLE -->
+<section class="slide slide--title active anim" data-title="Title">
+  <div class="title-orb"></div>
+  <svg class="title-rings" viewBox="0 0 460 460"><circle cx="230" cy="230" r="90"/><circle cx="230" cy="230" r="150"/><circle cx="230" cy="230" r="210"/></svg>
+  <div class="title-grid">
+    <div class="title-tag"><i></i>MGMT 497 · Strategic Management</div>
+    <h1 class="title">The External<span class="l2">Assessment.</span></h1>
+    <p class="title-sub">Chapter 3 — how firms read the outside world. The ten external forces, Porter's Five-Forces Model, the AQCD test, and how to build the EFE Matrix and the CPM — then build the full EFE Matrix for Coca-Cola.</p>
+    <div class="title-meta">
+      <div class="m"><div class="k">Prepared by</div><div class="v">Naomie Bambara</div></div>
+      <div class="m"><div class="k">Source</div><div class="v">David — Strategic Management, 17e · Ch. 3</div></div>
+      <div class="m"><div class="k">Inside</div><div class="v">54 slides · 11 live tools</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · ROADMAP -->
+<section class="slide anim" data-title="Roadmap">
+  <div class="kicker">The plan <span class="lo">· two parts, ten tools</span></div>
+  <h2 class="head">Where we're headed</h2>
+  <div class="body-wrap">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; flex:1; align-content:center">
+      <div class="card" style="border-left:5px solid var(--eco); display:flex; gap:15px; align-items:center; padding:16px 20px"><div style="font-size:30px">🔭</div><div><b style="color:var(--ink)">The external audit</b><div class="note">Why scan outside, and the AQCD quality test</div></div></div>
+      <div class="card" style="border-left:5px solid var(--scde); display:flex; gap:15px; align-items:center; padding:16px 20px"><div style="font-size:30px">🌐</div><div><b style="color:var(--ink)">10 forces, 5 categories</b><div class="note">Economic, social, political, tech, competitive</div></div></div>
+      <div class="card" style="border-left:5px solid var(--pol); display:flex; gap:15px; align-items:center; padding:16px 20px"><div style="font-size:30px">⚔️</div><div><b style="color:var(--ink)">Porter's Five Forces</b><div class="note">What really sets an industry's profitability</div></div></div>
+      <div class="card" style="border-left:5px solid var(--tech); display:flex; gap:15px; align-items:center; padding:16px 20px"><div style="font-size:30px">🧮</div><div><b style="color:var(--ink)">EFE Matrix &amp; CPM</b><div class="note">Score how a firm handles its environment</div></div></div>
+      <div class="card" style="border-left:5px solid var(--comp); display:flex; gap:15px; align-items:center; padding:16px 20px"><div style="font-size:30px">🥤</div><div><b style="color:var(--ink)">Assignment 5 · Coca-Cola EFE</b><div class="note">The full matrix — 10 opportunities + 10 threats</div></div></div>
+      <div class="card" style="border-left:5px solid var(--ink); display:flex; gap:15px; align-items:center; padding:16px 20px"><div style="font-size:30px">🖱️</div><div><b style="color:var(--ink)">10 point-and-click tools</b><div class="note">Build a live EFE, rate the forces, test factors</div></div></div>
+    </div>
+    <p class="note mt16" style="text-align:center">Everything runs right inside these slides — no install, no code to read. Use <span class="kbd">←</span> <span class="kbd">→</span> to move and <span class="kbd">F</span> for fullscreen.</p>
+  </div>
+</section>
+
+<!-- 03 · LEARNING OBJECTIVES -->
+<section class="slide anim" data-title="Learning Objectives">
+  <div class="kicker">Chapter 3 <span class="lo">· learning objectives</span></div>
+  <h2 class="head">What you'll be able to do</h2>
+  <div class="body-wrap">
+    <div class="obj-grid" style="grid-template-columns:1fr 1fr; align-content:center; gap:14px 34px">
+      <div class="obj"><div class="n">3·1</div><div class="t"><b>The why</b>Describe the nature &amp; purpose of an external assessment</div></div>
+      <div class="obj"><div class="n">3·2</div><div class="t"><b>The forces</b>Identify &amp; discuss the 10 external forces that impact organizations</div></div>
+      <div class="obj"><div class="n">3·3</div><div class="t"><b>The model</b>Explain Porter's Five-Forces Model and its relevance</div></div>
+      <div class="obj"><div class="n">3·4</div><div class="t"><b>The sources</b>Describe key sources for identifying opportunities &amp; threats</div></div>
+      <div class="obj"><div class="n">3·5</div><div class="t"><b>The forecast</b>Discuss forecasting tools &amp; techniques</div></div>
+      <div class="obj"><div class="n">3·6</div><div class="t"><b>The EFE</b>Develop &amp; use an External Factor Evaluation (EFE) Matrix</div></div>
+      <div class="obj"><div class="n">3·7</div><div class="t"><b>The CPM</b>Develop &amp; use a Competitive Profile Matrix (CPM)</div></div>
+      <div class="obj"><div class="n" style="color:var(--ink-faint)">🥤</div><div class="t"><b>Then apply it</b>A complete EFE Matrix for Coca-Cola (Assignment 5)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · PARABLE -->
+<section class="slide slide--quote anim" data-title="The Bear">
+  <div class="stamp" style="position:absolute; top:34px; left:72px; right:auto">Chapter open · adapt or be eaten</div>
+  <div class="bigquote" style="font-size:33px; max-width:31ch"><span class="mark">"</span>Two rival presidents hiking in the woods meet a grizzly bear. One drops his pack and laces up running shoes. "You can't outrun a bear," says the other. "I don't have to," he replies. "I just have to outrun <i>you</i>."</div>
+  <div class="quote-by">On external threats<span>Firms can't control the bear — the economy, new rivals, shifting tastes. Survival goes to whoever reads and responds to the outside world faster than the competition.</span></div>
+</section>
+
+<!-- 05 · WHAT IS AN EXTERNAL AUDIT -->
+<section class="slide anim" data-title="The External Audit">
+  <div class="kicker">External assessment · LO 3-1 <span class="lo">· a finite, actionable list</span></div>
+  <h2 class="head">Reading the world <span class="accent">outside</span> the firm</h2>
+  <div class="two-col wide-left">
+    <div>
+      <p>An <strong>external audit</strong> (or industry analysis) identifies and evaluates trends and events <strong>beyond any single firm's control</strong> — foreign competition, demographic shifts, a social-media revolution.</p>
+      <p class="mt12">The goal isn't an exhaustive list of everything. It's a <strong>finite list</strong> of key <strong>opportunities</strong> a firm could capitalize on and <strong>threats</strong> it should avoid or soften — factors a firm can respond to offensively or defensively.</p>
+      <div class="panel mt16" style="padding:15px 20px"><p style="font-size:15.5px"><b style="color:var(--yam-deep)">The rule of thumb:</b> include factors that are <b>mission-driven</b> — closely tied to whether the firm achieves its mission (opportunities) or is hindered by it (threats).</p></div>
+    </div>
+    <div class="panel-yam" style="display:flex; flex-direction:column; justify-content:center">
+      <h3 class="sub" style="color:#fff">An opportunity is NOT a strategy</h3>
+      <p style="color:#FBE6D2; font-size:16px">"Build two plants in Europe" is a <b style="color:#fff">strategy</b> — something the firm does. The underlying <b style="color:#fff">opportunity</b> is the external fact that makes it smart: e.g. "eight European countries repealed restrictions on generic-drug sales."</p>
+      <div class="divider" style="background:rgba(255,255,255,.2); margin:14px 0"></div>
+      <p style="color:#FBE6D2; font-size:15px">State opportunities as external <b style="color:#fff">trends, events, or facts</b> — never as things the firm could do.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · THE MODEL -->
+<section class="slide anim" data-title="The Strategy Model">
+  <div class="kicker">The big picture · Figure 3-1 <span class="lo">· where Chapter 3 lives</span></div>
+  <h2 class="head">One step in a bigger loop</h2>
+  <div class="two-col wide-right">
+    <div>
+      <p>Strategic management runs in three stages — <strong>formulation, implementation, evaluation</strong> — all wrapped in a feedback loop.</p>
+      <p class="mt12">The <strong>external assessment</strong> feeds the very front of formulation: it supplies the opportunities and threats that every later choice responds to.</p>
+      <div class="card mt16" style="padding:14px 18px; border-left:4px solid var(--eco)"><p style="font-size:15px"><b style="color:var(--ink)">Up next:</b> the interactive model lets you click any stage to see what it does — and where this chapter fits.</p></div>
+    </div>
+    <div class="panel" style="display:flex; align-items:center; justify-content:center; padding:18px">
+      <div style="text-align:center">
+        <div style="font-size:13px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:10px">The 3 stages</div>
+        <div style="display:flex; flex-direction:column; gap:9px">
+          <div class="card" style="padding:12px 18px; border-top:4px solid var(--eco)"><b style="color:var(--ink)">1 · Formulate</b><div class="note">Vision/mission → external &amp; internal audit → choose strategy</div></div>
+          <div style="font-size:20px; color:var(--yam)">↓</div>
+          <div class="card" style="padding:12px 18px; border-top:4px solid var(--scde)"><b style="color:var(--ink)">2 · Implement</b><div class="note">Structure, resources, marketing, finance</div></div>
+          <div style="font-size:20px; color:var(--yam)">↓</div>
+          <div class="card" style="padding:12px 18px; border-top:4px solid var(--pol)"><b style="color:var(--ink)">3 · Evaluate</b><div class="note">Measure, monitor, adapt — feedback loops back</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · TOOL: MODEL EXPLORER -->
+<section class="slide anim" data-title="Tool · Model Explorer">
+  <div class="kicker">Interactive tool 01 <span class="lo">· where does Chapter 3 fit?</span></div>
+  <div class="toolframe">
+    <div class="tool-top"><div class="dots"><i></i><i></i><i></i></div><div class="tname">Strategic-Management Model Explorer</div><div class="tbadge">Click any stage</div></div>
+    <div class="tool-body">
+      <div class="tool-hint">👆 Click any box to see what that stage does. Chapter 3 — <b>The External Assessment</b> — is marked <b>YOU ARE HERE</b>.</div>
+      <div class="model" id="mx-model" style="height:auto; gap:10px">
+        <button class="band" data-mx="ethics" style="background:#8A6D2F">Chapter 10 · Business Ethics, Sustainability &amp; Social Responsibility (wraps every stage)</button>
+        <div class="row" style="grid-template-columns:repeat(8,1fr)">
+          <button class="mbox" data-mx="vm" style="background:#7A4DB3"><span class="ch">CH 2</span>Vision &amp; Mission</button>
+          <button class="mbox here" data-mx="ext" style="background:#7A5F25"><span class="ch">CH 3 · HERE</span>External Assessment</button>
+          <button class="mbox" data-mx="int" style="background:#0E8A8A"><span class="ch">CH 4</span>Internal Assessment</button>
+          <button class="mbox" data-mx="act" style="background:#1E7A4C"><span class="ch">CH 5</span>Strategies in Action</button>
+          <button class="mbox" data-mx="choice" style="background:#2D6CB0"><span class="ch">CH 6</span>Analysis &amp; Choice</button>
+          <button class="mbox" data-mx="impl1" style="background:#C98A00"><span class="ch">CH 7</span>Implement · Mgmt &amp; Mktg</button>
+          <button class="mbox" data-mx="impl2" style="background:#B5447E"><span class="ch">CH 8</span>Implement · Finance</button>
+          <button class="mbox" data-mx="eval" style="background:#C0392B"><span class="ch">CH 9</span>Evaluation &amp; Governance</button>
+        </div>
+        <button class="band" data-mx="global" style="background:#8A6D2F">Chapter 11 · Global &amp; International Issues (wraps every stage)</button>
+      </div>
+      <div class="mx-info" id="mx-info" style="margin-top:13px">
+        <div class="mt"><span id="mx-stage">Formulation</span> · Chapter <span id="mx-num">3</span></div>
+        <h4 id="mx-h">The External Assessment</h4>
+        <p id="mx-p">Click a box above. This stage scans the outside world to build a finite list of opportunities and threats — the raw material every later strategic choice responds to.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 · 10 FORCES / 5 CATEGORIES -->
+<section class="slide anim" data-title="10 Forces, 5 Categories">
+  <div class="kicker">External forces · LO 3-2 · Figure 3-2 <span class="lo">· what to scan</span></div>
+  <h2 class="head">Ten forces, five categories</h2>
+  <div class="body-wrap">
+    <p class="lead" style="margin-bottom:16px">Every external trend falls into one of five buckets. Together they shape the opportunities and threats a firm faces.</p>
+    <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:13px; flex:1; align-content:center">
+      <div class="card" style="border-top:5px solid var(--eco); text-align:center; padding:18px 12px"><div style="font-size:30px">💰</div><b style="color:var(--ink); display:block; margin:8px 0 4px; font-size:15px">Economic</b><div class="note">Income, rates, the dollar, spending</div></div>
+      <div class="card" style="border-top:5px solid var(--scde); text-align:center; padding:18px 12px"><div style="font-size:30px">👪</div><b style="color:var(--ink); display:block; margin:8px 0 4px; font-size:15px">Social / Cultural / Demographic / Environment</b><div class="note">Tastes, age, health, sustainability</div></div>
+      <div class="card" style="border-top:5px solid var(--pol); text-align:center; padding:18px 12px"><div style="font-size:30px">🏛️</div><b style="color:var(--ink); display:block; margin:8px 0 4px; font-size:15px">Political / Legal / Governmental</b><div class="note">Taxes, laws, tariffs, regulation</div></div>
+      <div class="card" style="border-top:5px solid var(--tech); text-align:center; padding:18px 12px"><div style="font-size:30px">🤖</div><b style="color:var(--ink); display:block; margin:8px 0 4px; font-size:15px">Technological</b><div class="note">AI, e-commerce, automation, data</div></div>
+      <div class="card" style="border-top:5px solid var(--comp); text-align:center; padding:18px 12px"><div style="font-size:30px">⚔️</div><b style="color:var(--ink); display:block; margin:8px 0 4px; font-size:15px">Competitive</b><div class="note">Rivals' strengths, moves &amp; strategies</div></div>
+    </div>
+    <p class="note mt16" style="text-align:center">These forces flow through stakeholders — <b style="color:var(--yam-deep)">competitors, suppliers, distributors, creditors, customers, employees, governments</b> — to create a firm's opportunities and threats.</p>
+  </div>
+</section>
+
+<!-- 09 · TOOL: FORCES EXPLORER -->
+<section class="slide anim" data-title="Tool · Forces Explorer">
+  <div class="kicker">Interactive tool 02 <span class="lo">· the 5 categories, up close</span></div>
+  <div class="toolframe">
+    <div class="tool-top"><div class="dots"><i></i><i></i><i></i></div><div class="tname">External Forces Explorer</div><div class="tbadge">Tap a category</div></div>
+    <div class="tool-body">
+      <div class="tool-hint">👆 Tap each force category to see what it covers — and a real Coca-Cola opportunity and threat from that category.</div>
+      <div class="fwheel" id="fw-wheel">
+        <button class="fwbtn sel" data-fw="eco" style="background:var(--eco)"><span class="ic">💰</span>Economic</button>
+        <button class="fwbtn" data-fw="scde" style="background:var(--scde)"><span class="ic">👪</span>Social / Cultural</button>
+        <button class="fwbtn" data-fw="pol" style="background:var(--pol)"><span class="ic">🏛️</span>Political / Legal</button>
+        <button class="fwbtn" data-fw="tech" style="background:var(--tech)"><span class="ic">🤖</span>Technological</button>
+        <button class="fwbtn" data-fw="comp" style="background:var(--comp)"><span class="ic">⚔️</span>Competitive</button>
+      </div>
+      <div class="finfo" id="fw-info"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · THE AQCD TEST -->
+<section class="slide anim" data-title="The AQCD Test">
+  <div class="kicker">Quality control <span class="lo">· what makes a factor good</span></div>
+  <h2 class="head">The <span class="accent">AQCD</span> test</h2>
+  <div class="body-wrap">
+    <p class="lead" style="margin-bottom:16px">A good external factor meets four criteria. Hit three or four and it's high quality; two or fewer and it's weak.</p>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px; flex:1; align-content:center">
+      <div class="card" style="border-top:5px solid var(--eco); padding:20px 18px"><div style="font-size:34px; font-weight:800; color:var(--eco); font-family:var(--serif)">A</div><b style="color:var(--ink); display:block; margin:6px 0 4px">Actionable</b><div class="note">Helps you decide what to actually do</div></div>
+      <div class="card" style="border-top:5px solid var(--scde); padding:20px 18px"><div style="font-size:34px; font-weight:800; color:var(--scde); font-family:var(--serif)">Q</div><b style="color:var(--ink); display:block; margin:6px 0 4px">Quantitative</b><div class="note">Has %, $, ratios or numbers</div></div>
+      <div class="card" style="border-top:5px solid var(--pol); padding:20px 18px"><div style="font-size:34px; font-weight:800; color:var(--pol); font-family:var(--serif)">C</div><b style="color:var(--ink); display:block; margin:6px 0 4px">Comparative</b><div class="note">Shows change over time</div></div>
+      <div class="card" style="border-top:5px solid var(--tech); padding:20px 18px"><div style="font-size:34px; font-weight:800; color:var(--tech); font-family:var(--serif)">D</div><b style="color:var(--ink); display:block; margin:6px 0 4px">Divisional</b><div class="note">Ties to a product or region</div></div>
+    </div>
+    <p class="note mt16" style="text-align:center">Deming: <b style="color:var(--yam-deep)">"In God we trust. Everyone else, bring data."</b> Vagueness is the most common downfall in case analysis.</p>
+  </div>
+</section>
+
+<!-- 11 · AQCD HIGH VS LOW -->
+<section class="slide anim" data-title="AQCD: High vs Low">
+  <div class="kicker">AQCD in action · the Walmart example <span class="lo">· same idea, two qualities</span></div>
+  <h2 class="head">One looks like data. One looks like a guess.</h2>
+  <div class="two-col" style="align-content:center; align-items:center">
+    <div class="card" style="border-top:5px solid var(--good)">
+      <div class="tag-ok" style="margin-bottom:10px">High quality · 4 / 4</div>
+      <div class="serif" style="font-size:19px; color:var(--ink); line-height:1.4; font-style:italic">"Online retail grocery shopping grew from 12% to 16% in 2018."</div>
+      <div class="divider"></div>
+      <div class="legend" style="gap:6px"><span class="lchip lit" style="background:var(--eco)">A ✓</span><span class="lchip lit" style="background:var(--scde)">Q ✓</span><span class="lchip lit" style="background:var(--pol)">C ✓</span><span class="lchip lit" style="background:var(--tech)">D ✓</span></div>
+    </div>
+    <div class="card" style="border-top:5px solid var(--bad); opacity:.92">
+      <div class="tag-no" style="margin-bottom:10px">Low quality · 0 / 4</div>
+      <div class="serif" style="font-size:19px; color:var(--ink-soft); line-height:1.4; font-style:italic">"Consumers' average disposable income increased in 2018."</div>
+      <div class="divider"></div>
+      <div class="legend" style="gap:6px"><span class="lchip" style="background:var(--eco)">A ✗</span><span class="lchip" style="background:var(--scde)">Q ✗</span><span class="lchip" style="background:var(--pol)">C ✗</span><span class="lchip" style="background:var(--tech)">D ✗</span></div>
+    </div>
+  </div>
+  <p class="note mt16" style="text-align:center">Both are true. Only the first gives a strategist anything to weigh, rate, or act on. Try grading factors yourself next →</p>
+</section>
+
+<!-- 12 · TOOL: AQCD TESTER -->
+<section class="slide anim" data-title="Tool · AQCD Tester">
+  <div class="kicker">Interactive tool 03 <span class="lo">· grade a factor's quality</span></div>
+  <div class="toolframe">
+    <div class="tool-top"><div class="dots"><i></i><i></i><i></i></div><div class="tname">AQCD Factor Tester</div><div class="tbadge">Test &amp; reveal</div></div>
+    <div class="tool-body">
+      <div class="tool-hint">👆 Pick a factor, decide which AQCD criteria it meets, then <b>check</b> to see the expert verdict and quality grade.</div>
+      <div class="two-col" style="gap:22px">
+        <div>
+          <label class="fld">Choose a factor to grade</label>
+          <select id="aq-pick" style="margin-bottom:12px">
+            <option value="0">"Bottled water sales rose 8.6% in 2016, projected +8–9%/yr"</option>
+            <option value="1">"Consumers are becoming more health-conscious"</option>
+            <option value="2">"Coke revenue fell 15% to $35.4B; net income −81%"</option>
+            <option value="3">"A hurricane could hit"</option>
+            <option value="4">"Sparkling water surged 20%+; flavored grew 15% to $2.4B"</option>
+            <option value="5">"The economy is doing well"</option>
+          </select>
+          <div class="card" id="aq-stmt" style="font-family:var(--serif); font-size:17px; font-style:italic; line-height:1.5; min-height:96px; padding:16px 18px"></div>
+        </div>
+        <div style="display:flex; flex-direction:column">
+          <label class="fld">Which criteria does it meet?</label>
+          <div id="aq-opts" style="display:flex; flex-direction:column; gap:7px"></div>
+          <div class="row mt12"><button class="btn sm" id="aq-check">Check quality</button><button class="btn ghost sm" id="aq-reset">Reset</button></div>
+          <div class="card mt12" id="aq-result" style="display:none; padding:14px 16px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · ECONOMIC FORCES -->
+<section class="slide anim" data-title="Economic Forces">
+  <div class="kicker">Force 1 of 5 · Economic <span class="lo">· money moves demand</span></div>
+  <h2 class="head"><span class="accent">Economic</span> forces</h2>
+  <div class="two-col">
+    <div>
+      <p>Economic variables hit strategy directly. The <strong>value of the dollar</strong> alone can swing results: if the dollar rises 10% against a currency where a U.S. firm earns $100M, that's <strong>$10M</strong> gone in translation.</p>
+      <div class="chips mt16">
+        <span class="chip">Disposable income</span><span class="chip">Interest rates</span><span class="chip">Inflation</span><span class="chip">GDP trends</span><span class="chip">Value of the dollar</span><span class="chip">Consumer spending</span>
+      </div>
+    </div>
+    <div class="panel-yam" style="display:flex; flex-direction:column; justify-content:center">
+      <h3 class="sub" style="color:#fff">🥤 For Coca-Cola</h3>
+      <p style="color:#FBE6D2; font-size:15.5px">Coke uses <b style="color:#fff">72 currencies</b> beyond the dollar, which sat near a 3-year low. When Mexico's 2014 soda tax raised prices, Mexican soda sales <b style="color:#fff">plummeted 12%</b>. Revenue fell <b style="color:#fff">15% to $35.4B</b> in 2017.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · SCDE FORCES -->
+<section class="slide anim" data-title="Social/Cultural Forces">
+  <div class="kicker">Force 2 of 5 · Social / Cultural / Demographic / Environment <span class="lo">· how people live</span></div>
+  <h2 class="head"><span class="accent">SCDE</span> forces</h2>
+  <div class="two-col">
+    <div>
+      <p>These forces reshape what people want. The U.S. is <strong>aging</strong> — 19% will be 65+ by 2030. Tastes shift from sedans to SUVs, from processed food to fresh, from stores to phones.</p>
+      <div class="chips mt16">
+        <span class="chip">Aging population</span><span class="chip">Health consciousness</span><span class="chip">Online shopping</span><span class="chip">Sustainability</span><span class="chip">Tastes &amp; preferences</span>
+      </div>
+    </div>
+    <div class="panel-yam" style="display:flex; flex-direction:column; justify-content:center">
+      <h3 class="sub" style="color:#fff">🥤 For Coca-Cola</h3>
+      <p style="color:#FBE6D2; font-size:15.5px">Soda volume has fallen <b style="color:#fff">12 straight years</b>; diet soda dropped a combined <b style="color:#fff">34%</b> since 2005. Meanwhile bottled water overtook soda by volume and <b style="color:#fff">sparkling water surged 20%+</b> — a clear opportunity in healthier drinks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · POLITICAL FORCES -->
+<section class="slide anim" data-title="Political/Legal Forces">
+  <div class="kicker">Force 3 of 5 · Political / Legal / Governmental <span class="lo">· rules of the game</span></div>
+  <h2 class="head"><span class="accent">Political &amp; legal</span> forces</h2>
+  <div class="two-col wide-left">
+    <div>
+      <p>Governments are major regulators, taxers, and customers. New laws open or close markets — legal marijuana spending could leap from <strong>$6.7B (2016) to $208B (2021)</strong>. Nine states levy zero income tax.</p>
+      <div class="panel mt16" style="border-left:4px solid var(--pol); padding:13px 18px"><h3 class="sub" style="color:var(--pol)">⚖️ Ethics Capsule · Alaska</h3><p style="font-size:14.5px">Congress authorized drilling in the 19-million-acre Arctic National Wildlife Refuge — jobs &amp; energy vs. wildlife. External analysis is full of such trade-offs reflected in EFE weights &amp; ratings.</p></div>
+    </div>
+    <div class="panel-yam" style="display:flex; flex-direction:column; justify-content:center">
+      <h3 class="sub" style="color:#fff">🥤 For Coca-Cola</h3>
+      <p style="color:#FBE6D2; font-size:15.5px">Soda taxes are spreading — Philadelphia, Seattle, Chicago, and Mexico. Coke &amp; PepsiCo spent nearly <b style="color:#fff">$70M (2009–2016)</b> lobbying against them. <b style="color:#fff">Brexit</b> adds uncertainty to a key market.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16 · TECHNOLOGICAL FORCES -->
+<section class="slide anim" data-title="Technological Forces">
+  <div class="kicker">Force 4 of 5 · Technological <span class="lo">· the fastest-moving force</span></div>
+  <h2 class="head"><span class="accent">Technological</span> forces</h2>
+  <div class="two-col">
+    <div>
+      <p>AI, IoT, 3D printing, robotics, and analytics are remaking industries. Online retail is <strong>crushing</strong> brick-and-mortar — U.S. online sales jumped <strong>24% in 2017</strong>. Adidas now builds shoes in robotic "speed-factories."</p>
+      <div class="chips mt16">
+        <span class="chip">Artificial intelligence</span><span class="chip">E-commerce</span><span class="chip">Automation</span><span class="chip">Big data &amp; analytics</span><span class="chip">Online reputation</span>
+      </div>
+    </div>
+    <div class="panel-yam" style="display:flex; flex-direction:column; justify-content:center">
+      <h3 class="sub" style="color:#fff">🥤 For Coca-Cola</h3>
+      <p style="color:#FBE6D2; font-size:15.5px">Online shopping erodes <b style="color:#fff">impulse buying</b> — roughly <b style="color:#fff">30%</b> of beverage sales. Coke is testing click-and-collect and bundled deals. Beverage R&amp;D spending rose nearly <b style="color:#fff">20%/yr</b> over five years to chase new drinks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 17 · COMPETITIVE FORCES + CI -->
+<section class="slide anim" data-title="Competitive Forces">
+  <div class="kicker">Force 5 of 5 · Competitive <span class="lo">· know your rivals</span></div>
+  <h2 class="head"><span class="accent">Competitive</span> forces &amp; intelligence</h2>
+  <div class="two-col wide-left">
+    <div>
+      <p>The most important part of an external audit is sizing up rivals — their strengths, weaknesses, objectives, and strategies. <strong>Competitive intelligence (CI)</strong> is the ethical, systematic gathering of that information.</p>
+      <div class="card mt16" style="padding:14px 18px; border-left:4px solid var(--comp)"><p style="font-size:15px"><b style="color:var(--ink)">Salk's rule:</b> "If you're only half as fast as your competitor, you're terminal." A rival's weakness is your opportunity; their strength is your threat.</p></div>
+    </div>
+    <div class="panel-ink" style="display:flex; flex-direction:column; justify-content:center">
+      <h3 class="sub subdark">🥤 Coke's rivals</h3>
+      <p style="color:#D8C3A8; font-size:15px"><b style="color:#fff">PepsiCo</b> ($63.5B, 60% from snacks), <b style="color:#fff">Dr Pepper Snapple</b> (now Keurig), plus Nestlé, Danone, and Monster — of which Coke owns <b style="color:#fff">16.7%</b>. Bottled water is the new battleground.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 18 · CI ETHICAL VS UNETHICAL -->
+<section class="slide anim" data-title="CI: Ethical vs Not">
+  <div class="kicker">Competitive intelligence <span class="lo">· the bright line</span></div>
+  <h2 class="head">Smart spying vs. crossing the line</h2>
+  <div class="two-col" style="align-content:center; align-items:stretch">
+    <div class="card" style="border-top:5px solid var(--good)">
+      <div class="tag-ok" style="margin-bottom:12px">✓ Ethical &amp; legal</div>
+      <ul class="feat">
+        <li><span class="ic" style="background:var(--good)">✓</span><div>Reverse-engineer rivals' products</div></li>
+        <li><span class="ic" style="background:var(--good)">✓</span><div>Survey their customers &amp; suppliers</div></li>
+        <li><span class="ic" style="background:var(--good)">✓</span><div>Read their <b>Form 10-K</b> &amp; filings</div></li>
+        <li><span class="ic" style="background:var(--good)">✓</span><div>Search owler.com &amp; trade press</div></li>
+      </ul>
+    </div>
+    <div class="card" style="border-top:5px solid var(--bad)">
+      <div class="tag-no" style="margin-bottom:12px">✗ Unethical / illegal</div>
+      <ul class="feat">
+        <li><span class="ic" style="background:var(--bad)">✗</span><div>Bribery</div></li>
+        <li><span class="ic" style="background:var(--bad)">✗</span><div>Wiretapping</div></li>
+        <li><span class="ic" style="background:var(--bad)">✗</span><div>Computer hacking</div></li>
+        <li><span class="ic" style="background:var(--bad)">✗</span><div>Stealing trade secrets</div></li>
+      </ul>
+    </div>
+  </div>
+  <p class="note mt16" style="text-align:center">CI is <b style="color:var(--yam-deep)">not</b> corporate espionage. Test yourself on the line next →</p>
+</section>
+
+<!-- 19 · TOOL: CI SORTER -->
+<section class="slide anim" data-title="Tool · CI Sorter">
+  <div class="kicker">Interactive tool 04 <span class="lo">· ethical or not?</span></div>
+  <div class="toolframe">
+    <div class="tool-top"><div class="dots"><i></i><i></i><i></i></div><div class="tname">Competitive Intelligence — Ethics Sorter</div><div class="tbadge">Quick call</div></div>
+    <div class="tool-body" style="justify-content:center">
+      <div class="scorebar" style="justify-content:center">
+        <span class="sc">Method <b id="ci-qnum">1</b> / <span id="ci-total">10</span></span>
+        <span class="sc">Score <b id="ci-score">0</b></span>
+      </div>
+      <div class="mcq" style="max-width:760px; margin:0 auto; width:100%">
+        <div class="q" id="ci-q" style="text-align:center">Loading…</div>
+        <div class="mc-opts" style="grid-template-columns:1fr 1fr">
+          <button class="mc-opt" data-ci="ethical" style="text-align:center">✓ Ethical &amp; legal</button>
+          <button class="mc-opt" data-ci="unethical" style="text-align:center">✗ Unethical / illegal</button>
+        </div>
+        <div class="feedline" id="ci-feed" style="text-align:center"></div>
+        <div class="center" style="margin-top:6px"><button class="btn sm" id="ci-next" style="display:none">Next →</button><button class="btn dark sm" id="ci-restart" style="display:none">Play again</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 · PORTER FIVE FORCES INTRO -->
+<section class="slide anim" data-title="Porter's Five Forces">
+  <div class="kicker">LO 3-3 · Figure 3-3 <span class="lo">· Michael Porter</span></div>
+  <h2 class="head">The <span class="accent">Five-Forces</span> Model</h2>
+  <div class="body-wrap">
+    <p class="lead" style="margin-bottom:14px">Competition isn't just your rivals. Porter widened the lens to five forces — the stronger they are, the <strong>less profitable</strong> the industry.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; grid-template-rows:auto auto auto; gap:11px; flex:1; align-content:center">
+      <div></div>
+      <div class="card" style="text-align:center; border-top:4px solid var(--tech); padding:13px"><div style="font-size:22px">🔄</div><b style="color:var(--ink); font-size:14px">Substitute products</b><div class="note">Water, juice, coffee for soda</div></div>
+      <div></div>
+      <div class="card" style="text-align:center; border-top:4px solid var(--comp); padding:13px"><div style="font-size:22px">📦</div><b style="color:var(--ink); font-size:14px">Supplier power</b><div class="note">Can they raise input prices?</div></div>
+      <div class="panel-yam" style="text-align:center; display:flex; flex-direction:column; justify-content:center; padding:16px"><div style="font-size:26px">⚔️</div><b style="color:#fff; font-size:16px">Rivalry among firms</b><div style="color:#FBE6D2; font-size:13px; margin-top:3px">The strongest force — and the most affected by the other four</div></div>
+      <div class="card" style="text-align:center; border-top:4px solid var(--pol); padding:13px"><div style="font-size:22px">🛒</div><b style="color:var(--ink); font-size:14px">Buyer power</b><div class="note">Can customers drive prices down?</div></div>
+      <div></div>
+      <div class="card" style="text-align:center; border-top:4px solid var(--scde); padding:13px"><div style="font-size:22px">🚪</div><b style="color:var(--ink); font-size:14px">New entrants</b><div class="note">How easily can rivals enter?</div></div>
+      <div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 · RIVALRY -->
+<section class="slide anim" data-title="Force · Rivalry">
+  <div class="kicker">Five forces · 1 of 5 <span class="lo">· usually the strongest</span></div>
+  <h2 class="head">Rivalry among competing firms</h2>
+  <div class="two-col wide-left">
+    <div>
+      <p>The most powerful force, and the only one shaped by the other four. Intense rivalry — price cuts, ad wars, added features — transfers profit straight to consumers and erodes industry margins.</p>
+      <h3 class="sub mt16">Rivalry runs hotter when…</h3>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px">
+        <div class="card" style="padding:9px 13px; font-size:13px; color:var(--ink)">Many, equally-sized rivals</div>
+        <div class="card" style="padding:9px 13px; font-size:13px; color:var(--ink)">Demand is changing fast</div>
+        <div class="card" style="padding:9px 13px; font-size:13px; color:var(--ink)">Price cuts are common</div>
+        <div class="card" style="padding:9px 13px; font-size:13px; color:var(--ink)">Buyers switch brands easily</div>
+        <div class="card" style="padding:9px 13px; font-size:13px; color:var(--ink)">High fixed costs</div>
+        <div class="card" style="padding:9px 13px; font-size:13px; color:var(--ink)">Exit barriers are high</div>
+      </div>
+    </div>
+    <div class="panel-ink" style="display:flex; flex-direction:column; justify-content:center">
+      <div style="font-size:42px">🥤⚔️🥤</div>
+      <h3 class="sub subdark mt12">Coke vs. Pepsi</h3>
+      <p style="color:#D8C3A8; font-size:15px">A textbook cutthroat rivalry — two giants of similar size, slowing demand, constant price and ad battles. Differentiation (new flavors, healthier lines) is how both escape pure price competition.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 22 · NEW ENTRANTS + SUBSTITUTES -->
+<section class="slide anim" data-title="Forces · Entrants & Substitutes">
+  <div class="kicker">Five forces · 2 &amp; 3 of 5 <span class="lo">· barriers &amp; alternatives</span></div>
+  <h2 class="head">New entrants &amp; substitutes</h2>
+  <div class="two-col" style="align-content:center; align-items:stretch">
+    <div class="card" style="border-top:5px solid var(--scde)">
+      <h3 class="sub">🚪 Potential new entrants</h3>
+      <p style="font-size:15.5px">Easy entry means existing firms face shrinking share. <b>Barriers</b> protect incumbents: economies of scale, brand reputation, customer loyalty, capital needs, patents, and distribution.</p>
+      <div class="card" style="padding:11px 15px; margin-top:12px; background:var(--paper-2); border:none"><p style="font-size:14px">Soft drinks have <b style="color:var(--scde)">high</b> barriers (brand + distribution); an oil-change shop has <b style="color:var(--bad)">low</b> ones.</p></div>
+    </div>
+    <div class="card" style="border-top:5px solid var(--tech)">
+      <h3 class="sub" style="color:var(--tech)">🔄 Substitute products</h3>
+      <p style="font-size:15.5px">Alternatives from <b>outside</b> the industry cap your price. As substitutes get cheaper or easier to switch to, the ceiling — and your profit — drops.</p>
+      <div class="card" style="padding:11px 15px; margin-top:12px; background:var(--paper-2); border:none"><p style="font-size:14px">For Coke: <b style="color:var(--tech)">water, juice, coffee, tea, and energy drinks</b> all substitute for soda — and most are growing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 · SUPPLIER + BUYER POWER -->
+<section class="slide anim" data-title="Forces · Supplier & Buyer">
+  <div class="kicker">Five forces · 4 &amp; 5 of 5 <span class="lo">· who squeezes whom</span></div>
+  <h2 class="head">Bargaining power</h2>
+  <div class="two-col" style="align-content:center; align-items:stretch">
+    <div class="card" style="border-top:5px solid var(--comp)">
+      <h3 class="sub" style="color:var(--comp)">📦 Power of suppliers</h3>
+      <p style="font-size:15.5px">Suppliers gain power when there are few of them, few substitutes for their input, or high switching costs. Firms sometimes <b>backward-integrate</b> to fight back — like Boeing &amp; Airbus making their own parts.</p>
+    </div>
+    <div class="card" style="border-top:5px solid var(--pol)">
+      <h3 class="sub" style="color:var(--pol)">🛒 Power of buyers</h3>
+      <p style="font-size:15.5px">Buyers gain power when they're few, buy in volume, have low switching costs, or are well-informed. Big retailers like <b>Walmart</b> can push Coke hard on price; brand loyalty pushes back.</p>
+    </div>
+  </div>
+  <p class="note mt16" style="text-align:center">Now rate all five forces for the beverage industry yourself, and see how attractive it looks →</p>
+</section>
+
+<!-- 24 · TOOL: FIVE FORCES ANALYZER -->
+<section class="slide anim" data-title="Tool · Five Forces Analyzer">
+  <div class="kicker">Interactive tool 05 <span class="lo">· rate the beverage industry</span></div>
+  <div class="toolframe">
+    <div class="tool-top"><div class="dots"><i></i><i></i><i></i></div><div class="tname">Porter's Five Forces Analyzer</div><div class="tbadge">Drag the sliders</div></div>
+    <div class="tool-body">
+      <div class="tool-hint">👆 Slide each force from weak to strong. The stronger the forces, the <b>less attractive</b> (less profitable) the industry. Defaults reflect the beverage industry.</div>
+      <div class="two-col" style="gap:24px; align-items:center">
+        <div class="fsliders">
+          <div class="fsrow"><div class="fsl">Rivalry among firms<b>Coke vs. Pepsi price &amp; ad wars</b></div><input type="range" min="1" max="5" value="5" data-ff="rivalry"><div class="fsval" id="ff-rivalry">5 · Very strong</div></div>
+          <div class="fsrow"><div class="fsl">Threat of new entrants<b>Brand &amp; distribution barriers</b></div><input type="range" min="1" max="5" value="2" data-ff="entrants"><div class="fsval" id="ff-entrants">2 · Weak</div></div>
+          <div class="fsrow"><div class="fsl">Threat of substitutes<b>Water, juice, coffee, energy</b></div><input type="range" min="1" max="5" value="4" data-ff="subs"><div class="fsval" id="ff-subs">4 · Strong</div></div>
+          <div class="fsrow"><div class="fsl">Supplier power<b>Many commodity suppliers</b></div><input type="range" min="1" max="5" value="2" data-ff="supp"><div class="fsval" id="ff-supp">2 · Weak</div></div>
+          <div class="fsrow"><div class="fsl">Buyer power<b>Big retailers vs. brand loyalty</b></div><input type="range" min="1" max="5" value="3" data-ff="buy"><div class="fsval" id="ff-buy">3 · Moderate</div></div>
+        </div>
+        <div class="card attract" style="align-self:stretch">
+          <div style="font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint)">Industry attractiveness</div>
+          <div class="ascore" id="ff-score">2.8</div>
+          <div class="note" style="margin-top:4px">out of 5</div>
+          <div class="verdict" id="ff-verdict" style="margin-top:14px; text-align:center"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 25 · COMPETITIVENESS ACROSS INDUSTRIES -->
+<section class="slide anim" data-title="Industry Profitability">
+  <div class="kicker">Why the forces matter · Table 3-6 <span class="lo">· operating profit by industry</span></div>
+  <h2 class="head">Five forces → very different profits</h2>
+  <div class="body-wrap">
+    <p class="lead" style="margin-bottom:14px">Collective force intensity is why some industries are far more profitable than others. Average operating profit (2018):</p>
+    <div style="display:flex; flex-direction:column; gap:7px; flex:1; justify-content:center">
+      <div class="row"><div style="width:170px; font-size:14px; font-weight:700; color:var(--ink)">Banking</div><div style="flex:1; height:22px; background:var(--paper-2); border-radius:6px; overflow:hidden"><div style="height:100%; width:100%; background:var(--good); display:flex; align-items:center; padding-left:9px; color:#fff; font-weight:800; font-size:12px">30.8%</div></div></div>
+      <div class="row"><div style="width:170px; font-size:14px; font-weight:700; color:var(--ink)">Hotels</div><div style="flex:1; height:22px; background:var(--paper-2); border-radius:6px; overflow:hidden"><div style="height:100%; width:60%; background:var(--scde); display:flex; align-items:center; padding-left:9px; color:#fff; font-weight:800; font-size:12px">18.4%</div></div></div>
+      <div class="row"><div style="width:170px; font-size:14px; font-weight:700; color:var(--ink)">Pharmaceutical</div><div style="flex:1; height:22px; background:var(--paper-2); border-radius:6px; overflow:hidden"><div style="height:100%; width:28%; background:var(--pol); display:flex; align-items:center; padding-left:9px; color:#fff; font-weight:800; font-size:12px">8.7%</div></div></div>
+      <div class="row"><div style="width:170px; font-size:14px; font-weight:700; color:var(--ink)">Oil &amp; Gas</div><div style="flex:1; height:22px; background:var(--paper-2); border-radius:6px; overflow:hidden"><div style="height:100%; width:24%; background:var(--tech); display:flex; align-items:center; padding-left:9px; color:#fff; font-weight:800; font-size:12px">7.5%</div></div></div>
+      <div class="row"><div style="width:170px; font-size:14px; font-weight:700; color:var(--ink)">Food manufacturing</div><div style="flex:1; height:22px; background:var(--paper-2); border-radius:6px; overflow:hidden"><div style="height:100%; width:18%; background:var(--comp); display:flex; align-items:center; padding-left:9px; color:#fff; font-weight:800; font-size:12px">5.4%</div></div></div>
+      <div class="row"><div style="width:170px; font-size:14px; font-weight:700; color:var(--ink)">Bookstores</div><div style="flex:1; height:22px; background:var(--paper-2); border-radius:6px; overflow:hidden"><div style="height:100%; width:9%; background:var(--bad); display:flex; align-items:center; padding-left:9px; color:#fff; font-weight:800; font-size:12px">2.9%</div></div></div>
+    </div>
+    <p class="note mt12" style="text-align:center">Same effort, very different rewards — the industry you compete in shapes the ceiling.</p>
+  </div>
+</section>
+
+<!-- 26 · SOURCES OF INFORMATION -->
+<section class="slide anim" data-title="Sources of Information">
+  <div class="kicker">LO 3-4 · Table 3-7 <span class="lo">· where to find the facts</span></div>
+  <h2 class="head">Where the data comes from</h2>
+  <div class="two-col">
+    <div>
+      <h3 class="sub">6 go-to free websites</h3>
+      <div style="display:flex; flex-direction:column; gap:7px">
+        <div class="card" style="padding:9px 14px; font-size:13.5px; color:var(--ink)">finance.yahoo.com</div>
+        <div class="card" style="padding:9px 14px; font-size:13.5px; color:var(--ink)">hoovers.com</div>
+        <div class="card" style="padding:9px 14px; font-size:13.5px; color:var(--ink)">morningstar.com</div>
+        <div class="card" style="padding:9px 14px; font-size:13.5px; color:var(--ink)">mergentonline.com</div>
+        <div class="card" style="padding:9px 14px; font-size:13.5px; color:var(--ink)">globaledge.msu.edu/industries</div>
+        <div class="card" style="padding:9px 14px; font-size:13.5px; color:var(--ink)">the company's own Investor Relations site</div>
+      </div>
+    </div>
+    <div class="panel" style="display:flex; flex-direction:column; justify-content:center">
+      <h3 class="sub">Library databases</h3>
+      <p style="font-size:15px">For deeper data, libraries subscribe to <b>IBISWorld</b>, <b>S&amp;P NetAdvantage Industry Surveys</b>, Mergent, Value Line, Nexis Uni, and <b>PrivCo</b> (for private firms).</p>
+      <div class="divider"></div>
+      <p class="note">📌 <b style="color:var(--yam-deep)">For this assignment:</b> SCSU doesn't subscribe to these. Use what's free — the Coke 10-K, finance.yahoo.com (ticker KO), and current news.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 27 · FORECASTING -->
+<section class="slide anim" data-title="Forecasting">
+  <div class="kicker">LO 3-5 · forecasting &amp; assumptions <span class="lo">· educated guesses</span></div>
+  <h2 class="head">Forecasts &amp; assumptions</h2>
+  <div class="two-col wide-left">
+    <div>
+      <p>A <strong>forecast</strong> is an educated assumption about future trends — and we all make them. Planning would be impossible without assumptions, but they must rest on facts, figures, and research, never wild guesses.</p>
+      <div class="exq mt16" style="font-size:15.5px"><span class="co">McConkey on assumptions</span>The best present estimates of the impact of major external factors over which managers have little control, but which may significantly affect performance.</div>
+    </div>
+    <div class="panel-yam" style="display:flex; flex-direction:column; justify-content:center">
+      <div style="font-size:42px">🔮</div>
+      <h3 class="sub" style="color:#fff">Assumptions as checkpoints</h3>
+      <p style="color:#FBE6D2; font-size:15.5px">If future events drift far from your assumptions, that's the signal to take corrective action. Firms with the <b style="color:#fff">best information</b> make the most accurate assumptions — a real competitive edge.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 28 · EFE INTRO -->
+<section class="slide anim" data-title="The EFE Matrix">
+  <div class="kicker">LO 3-6 · the EFE Matrix <span class="lo">· the scorecard</span></div>
+  <h2 class="head">The <span class="accent">EFE</span> Matrix</h2>
+  <div class="two-col wide-left">
+    <div>
+      <p>The <strong>External Factor Evaluation (EFE) Matrix</strong> summarizes and scores how well a firm responds to its opportunities and threats overall — one empirical number for its whole environment.</p>
+      <div class="stat-row mt16" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="stat"><div class="big">1.0</div><div class="lbl">Lowest possible score</div></div>
+        <div class="stat"><div class="big">2.5</div><div class="lbl">The average / midpoint</div></div>
+        <div class="stat"><div class="big">4.0</div><div class="lbl">Highest possible score</div></div>
+      </div>
+    </div>
+    <div class="panel-ink" style="display:flex; flex-direction:column; justify-content:center">
+      <h3 class="sub subdark">Reading the score</h3>
+      <p style="color:#D8C3A8; font-size:15px">Well <b style="color:#fff">above 2.5</b> → the firm responds strongly to its environment. Well <b style="color:#fff">below 2.5</b> → strategies aren't capitalizing on opportunities or dodging threats; a new direction may be needed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 29 · EFE 5 STEPS -->
+<section class="slide anim" data-title="EFE · 5 Steps">
+  <div class="kicker">EFE Matrix <span class="lo">· how to build one</span></div>
+  <h2 class="head">Five steps to an EFE</h2>
+  <div class="body-wrap">
+    <div style="display:flex; flex-direction:column; gap:10px; flex:1; justify-content:center">
+      <div class="card" style="display:flex; gap:16px; align-items:center; padding:14px 20px"><div style="font-size:26px; font-weight:800; color:var(--eco); font-family:var(--serif); width:30px">1</div><div><b style="color:var(--ink)">List key factors.</b> <span style="color:var(--ink-soft)">Research, then narrow to ~20 — usually 10 opportunities and 10 threats. List opportunities first.</span></div></div>
+      <div class="card" style="display:flex; gap:16px; align-items:center; padding:14px 20px"><div style="font-size:26px; font-weight:800; color:var(--scde); font-family:var(--serif); width:30px">2</div><div><b style="color:var(--ink)">Assign weights.</b> <span style="color:var(--ink-soft)">0.0 to 1.0 by industry importance. All weights must sum to <b>1.00</b>. (Weights are industry-based.)</span></div></div>
+      <div class="card" style="display:flex; gap:16px; align-items:center; padding:14px 20px"><div style="font-size:26px; font-weight:800; color:var(--pol); font-family:var(--serif); width:30px">3</div><div><b style="color:var(--ink)">Assign ratings 1–4.</b> <span style="color:var(--ink-soft)">How well the firm responds: 4 superior, 3 above avg, 2 avg, 1 poor. (Ratings are company-based.)</span></div></div>
+      <div class="card" style="display:flex; gap:16px; align-items:center; padding:14px 20px"><div style="font-size:26px; font-weight:800; color:var(--tech); font-family:var(--serif); width:30px">4</div><div><b style="color:var(--ink)">Multiply.</b> <span style="color:var(--ink-soft)">Weight × rating = each factor's weighted score.</span></div></div>
+      <div class="card" style="display:flex; gap:16px; align-items:center; padding:14px 20px"><div style="font-size:26px; font-weight:800; color:var(--comp); font-family:var(--serif); width:30px">5</div><div><b style="color:var(--ink)">Sum it.</b> <span style="color:var(--ink-soft)">Add all weighted scores for one total (1.0–4.0) — the firm's overall response.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 30 · EFE CINEMA EXAMPLE -->
+<section class="slide anim" data-title="EFE Example · Cinema">
+  <div class="kicker">EFE in action · Table 3-8 <span class="lo">· a 10-theater cinema</span></div>
+  <h2 class="head">A worked EFE: total = <span class="accent">2.58</span></h2>
+  <div class="body-wrap">
+    <table class="matrix" style="font-size:12.5px">
+      <thead><tr><th class="lf">Key external factor (selected)</th><th>Weight</th><th>Rating</th><th>Score</th></tr></thead>
+      <tbody>
+        <tr class="band opp"><td colspan="4">Opportunities</td></tr>
+        <tr><td class="lf">Local university expanding 6% annually</td><td>0.08</td><td>4</td><td class="wscore">0.32</td></tr>
+        <tr><td class="lf">Major competitor across town closed</td><td>0.08</td><td>3</td><td class="wscore">0.24</td></tr>
+        <tr><td class="lf">Demand for cinemas growing 10%</td><td>0.07</td><td>2</td><td class="wscore">0.14</td></tr>
+        <tr class="band thr"><td colspan="4">Threats</td></tr>
+        <tr><td class="lf">Healthy-eating trend eroding concessions</td><td>0.12</td><td>4</td><td class="wscore">0.48</td></tr>
+        <tr><td class="lf">County &amp; city property taxes up 25%</td><td>0.08</td><td>2</td><td class="wscore">0.16</td></tr>
+        <tr><td class="lf">Demand for online movies growing 10%</td><td>0.06</td><td>2</td><td class="wscore">0.12</td></tr>
+        <tr class="tot"><td class="lf">Total (all 15 factors)</td><td>1.00</td><td></td><td>2.58</td></tr>
+      </tbody>
+    </table>
+    <p class="note mt12" style="text-align:center">At <b style="color:var(--yam-deep)">2.58</b>, just above the 2.5 midpoint — doing slightly better than average, with clear room to improve on the rating-1 factors. Build a full one for Coca-Cola next →</p>
+  </div>
+</section>
+
+<!-- 31 · TOOL: EFE BUILDER -->
+<section class="slide anim" data-title="Tool · EFE Builder">
+  <div class="kicker">Interactive tool 06 <span class="lo">· build Coca-Cola's EFE</span></div>
+  <div class="toolframe">
+    <div class="tool-top"><div class="dots"><i></i><i></i><i></i></div><div class="tname">EFE Matrix Builder · Coca-Cola</div><div class="tbadge">Edit &amp; recompute</div></div>
+    <div class="tool-body">
+      <div class="tool-hint">👆 Change any <b>weight</b> or <b>rating</b> — scores and the total recompute live. Keep all weights summing to <b>1.00</b>.</div>
+      <table class="matrix" id="efe-table">
+        <thead><tr><th class="lf">Key external factor</th><th>Weight</th><th>Rating</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr class="band opp"><td colspan="4">Opportunities</td></tr>
+          <tr data-efe><td class="lf">Bottled water overtook soda; sparkling water +20% (2017)</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.11"></td><td><select class="rin"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></td><td class="wscore">0.33</td></tr>
+          <tr data-efe><td class="lf">81% of case volume is outside the U.S. — room to grow</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.10"></td><td><select class="rin"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></td><td class="wscore">0.40</td></tr>
+          <tr data-efe><td class="lf">Health shift to low/no-sugar (19 of 21 billion-$ brands)</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.09"></td><td><select class="rin"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></td><td class="wscore">0.27</td></tr>
+          <tr data-efe><td class="lf">Ready-to-drink coffee &amp; tea growing (+11% / +3%)</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.07"></td><td><select class="rin"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></td><td class="wscore">0.14</td></tr>
+          <tr data-efe><td class="lf">E-commerce / click-and-collect grocery channel</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.05"></td><td><select class="rin"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></td><td class="wscore">0.10</td></tr>
+          <tr class="band thr"><td colspan="4">Threats</td></tr>
+          <tr data-efe><td class="lf">Soda volume down 12 straight years; diet −34% since 2005</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.13"></td><td><select class="rin"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></td><td class="wscore">0.26</td></tr>
+          <tr data-efe><td class="lf">Soda taxes spreading (Mexico −12% sales)</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.12"></td><td><select class="rin"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></td><td class="wscore">0.24</td></tr>
+          <tr data-efe><td class="lf">Health backlash &amp; sugar regulation / labeling</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.11"></td><td><select class="rin"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></td><td class="wscore">0.33</td></tr>
+          <tr data-efe><td class="lf">Intense rivalry (PepsiCo, Keurig–Dr Pepper)</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.12"></td><td><select class="rin"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></td><td class="wscore">0.36</td></tr>
+          <tr data-efe><td class="lf">Strong / volatile dollar across 72 currencies</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.10"></td><td><select class="rin"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></td><td class="wscore">0.30</td></tr>
+          <tr class="tot"><td class="lf">Total</td><td id="efe-wsum">1.00</td><td></td><td id="efe-total">2.73</td></tr>
+        </tbody>
+      </table>
+      <div class="sumbar">
+        <span class="sumchip ok" id="efe-sumchip">Weights total 1.00 ✓</span>
+        <span class="sumchip neutral" id="efe-totchip">Total weighted score: 2.73</span>
+        <span class="note" id="efe-verdict" style="flex:1; min-width:220px"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 32 · WEIGHTS-BY-RATINGS LOGIC -->
+<section class="slide anim" data-title="Weights × Ratings Logic">
+  <div class="kicker">EFE logic · Figure 3-5 <span class="lo">· two different jobs</span></div>
+  <h2 class="head">Weights vs. ratings — don't confuse them</h2>
+  <div class="two-col" style="align-content:center; align-items:stretch">
+    <div class="card" style="border-top:5px solid var(--scde)">
+      <h3 class="sub" style="color:var(--scde)">⚖️ Weight</h3>
+      <p style="font-size:15.5px">How <b>important</b> a factor is to <b>success in the industry</b>. Same for every firm. <b>0.0–1.0</b>, and all weights sum to 1.00.</p>
+      <div class="card" style="margin-top:10px; padding:10px 14px; background:var(--paper-2); border:none"><p style="font-size:13.5px">A 0.06 factor is <b style="color:var(--scde)">200% more important</b> than a 0.02 factor.</p></div>
+    </div>
+    <div class="card" style="border-top:5px solid var(--pol)">
+      <h3 class="sub" style="color:var(--pol)">🎯 Rating</h3>
+      <p style="font-size:15.5px">How <b>well this firm responds</b> to the factor. Company-specific. <b>1–4</b>: 4 superior, 3 above avg, 2 avg, 1 poor.</p>
+      <div class="card" style="margin-top:10px; padding:10px 14px; background:var(--paper-2); border:none"><p style="font-size:13.5px">Both opportunities <b>and</b> threats can score a 1, 2, 3, or 4.</p></div>
+    </div>
+  </div>
+  <p class="note mt16" style="text-align:center">Weights are <b style="color:var(--yam-deep)">industry-based</b>; ratings are <b style="color:var(--yam-deep)">company-based</b>. Explore how they combine next →</p>
+</section>
+
+<!-- 33 · TOOL: QUADRANT -->
+<section class="slide anim" data-title="Tool · Weight × Rating">
+  <div class="kicker">Interactive tool 07 <span class="lo">· the four corners</span></div>
+  <div class="toolframe">
+    <div class="tool-top"><div class="dots"><i></i><i></i><i></i></div><div class="tname">Weight × Rating Quadrant</div><div class="tbadge">Tap each corner</div></div>
+    <div class="tool-body">
+      <div class="tool-hint">👆 Tap each quadrant for a Coca-Cola factor that fits — and how often that combination shows up in a real EFE.</div>
+      <div class="qaxis" style="justify-content:center; margin-bottom:10px"><b style="color:var(--ink)">Weight ↑</b> = importance &nbsp;·&nbsp; <b style="color:var(--ink)">Rating →</b> = how well Coke responds</div>
+      <div class="quad" id="quad">
+        <div class="qcell" data-q="0">
+          <div class="qh">High weight · High rating</div>
+          <div class="qsub">Important — and handled well</div>
+          <span class="qfreq" style="background:var(--good-bg); color:var(--good)">Fairly common</span>
+          <div class="qd">Coke's pivot to low/no-sugar: a heavily-weighted opportunity it responds to strongly (Coke Zero Sugar; 19 of 21 brands offer it). Corners like this lift the total score.</div>
+        </div>
+        <div class="qcell" data-q="1">
+          <div class="qh">High weight · Low rating</div>
+          <div class="qsub">Important — but handled poorly</div>
+          <span class="qfreq" style="background:var(--bad-bg); color:var(--bad)">The danger zone</span>
+          <div class="qd">12 straight years of declining soda volume: hugely weighted, yet Coke still struggles to reverse it. These factors drag the score down and demand new strategy.</div>
+        </div>
+        <div class="qcell" data-q="2">
+          <div class="qh">Low weight · High rating</div>
+          <div class="qsub">Minor — and handled well</div>
+          <span class="qfreq" style="background:var(--paper-2); color:var(--ink-soft)">Less common</span>
+          <div class="qd">A small packaging tweak (e.g. slimmer 12-oz Diet Coke cans): not very important to industry success, but executed nicely. Little effect on the total.</div>
+        </div>
+        <div class="qcell" data-q="3">
+          <div class="qh">Low weight · Low rating</div>
+          <div class="qsub">Minor — and handled poorly</div>
+          <span class="qfreq" style="background:var(--paper-2); color:var(--ink-soft)">Rare — usually dropped</span>
+          <div class="qd">A niche factor Coke ignores and that barely matters: in a good EFE you'd usually leave these out entirely and keep the ~20 that count.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 34 · CPM INTRO -->
+<section class="slide anim" data-title="The CPM">
+  <div class="kicker">LO 3-7 · the Competitive Profile Matrix <span class="lo">· you vs. them</span></div>
+  <h2 class="head">The <span class="accent">CPM</span></h2>
+  <div class="two-col wide-left">
+    <div>
+      <p>The <strong>Competitive Profile Matrix</strong> compares a firm to its key rivals across critical success factors — revealing competitive advantages and disadvantages side by side.</p>
+      <h3 class="sub mt16">CPM vs. EFE</h3>
+      <p style="font-size:15.5px">An EFE asks <b>"how well does one firm handle its environment?"</b> A CPM asks <b>"how does our firm stack up against rivals?"</b> CPM factors can be internal <i>or</i> external, and include points of competitive advantage.</p>
+    </div>
+    <div class="panel-ink" style="display:flex; flex-direction:column; justify-content:center">
+      <h3 class="sub subdark">The rules</h3>
+      <p style="color:#D8C3A8; font-size:15px">Weights are <b style="color:#fff">industry-based</b> and sum to 1.0. Ratings (1–4) are <b style="color:#fff">company-based</b>. List factors from highest weight down, and <b style="color:#fff">never duplicate a rating across one row</b> — make a real judgment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 35 · CPM EXAMPLE -->
+<section class="slide anim" data-title="CPM Example · Kroger">
+  <div class="kicker">CPM in action · Table 3-11 <span class="lo">· Kroger vs. Walmart vs. Amazon</span></div>
+  <h2 class="head">A worked CPM</h2>
+  <div class="body-wrap">
+    <table class="matrix" style="font-size:12.5px">
+      <thead><tr><th class="lf">Critical success factor (selected)</th><th>Wt</th><th>Kroger</th><th>Walmart</th><th>Amazon</th></tr></thead>
+      <tbody>
+        <tr><td class="lf">Price competitiveness</td><td>0.17</td><td>0.51</td><td class="winner">0.68</td><td>0.34</td></tr>
+        <tr><td class="lf">Multiple formats</td><td>0.10</td><td class="winner">0.40</td><td>0.30</td><td>0.10</td></tr>
+        <tr><td class="lf">Market penetration</td><td>0.09</td><td class="winner">0.36</td><td>0.27</td><td>0.18</td></tr>
+        <tr><td class="lf">Name recognition</td><td>0.08</td><td>0.08</td><td class="winner">0.32</td><td>0.24</td></tr>
+        <tr><td class="lf">Customer service</td><td>0.07</td><td>0.14</td><td>0.21</td><td class="winner">0.28</td></tr>
+        <tr><td class="lf">Advertising</td><td>0.05</td><td>0.05</td><td class="winner">0.20</td><td>0.10</td></tr>
+        <tr class="tot"><td class="lf">Total (all 12 factors)</td><td>1.00</td><td>2.42</td><td>3.56</td><td>2.09</td></tr>
+      </tbody>
+    </table>
+    <p class="note mt12" style="text-align:center"><b style="color:var(--yam-deep)">Walmart wins</b> at 3.56 — strongest on price, name recognition, and advertising. Build one for the beverage giants next →</p>
+  </div>
+</section>
+
+<!-- 36 · TOOL: CPM BUILDER -->
+<section class="slide anim" data-title="Tool · CPM Builder">
+  <div class="kicker">Interactive tool 08 <span class="lo">· Coke vs. Pepsi vs. Dr Pepper</span></div>
+  <div class="toolframe">
+    <div class="tool-top"><div class="dots"><i></i><i></i><i></i></div><div class="tname">CPM Builder · The Beverage Giants</div><div class="tbadge">Edit &amp; recompute</div></div>
+    <div class="tool-body">
+      <div class="tool-hint">👆 Change any <b>weight</b> or any firm's <b>rating</b> (1–4). Scores, totals, and the <b>winner</b> update live.</div>
+      <table class="matrix" id="cpm-table">
+        <thead>
+          <tr><th class="lf" rowspan="2">Critical success factor</th><th rowspan="2">Wt</th><th colspan="2">Coca-Cola</th><th colspan="2">PepsiCo</th><th colspan="2">Dr Pepper</th></tr>
+          <tr><th>R</th><th>Sc</th><th>R</th><th>Sc</th><th>R</th><th>Sc</th></tr>
+        </thead>
+        <tbody>
+          <tr data-cpm><td class="lf">Brand / name recognition</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.15"></td><td><select class="rin" data-f="0"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></td><td class="sc0">0.60</td><td><select class="rin" data-f="1"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></td><td class="sc1">0.45</td><td><select class="rin" data-f="2"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></td><td class="sc2">0.30</td></tr>
+          <tr data-cpm><td class="lf">Distribution network</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.13"></td><td><select class="rin" data-f="0"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></td><td class="sc0">0.52</td><td><select class="rin" data-f="1"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></td><td class="sc1">0.39</td><td><select class="rin" data-f="2"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></td><td class="sc2">0.26</td></tr>
+          <tr data-cpm><td class="lf">Global expansion</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.13"></td><td><select class="rin" data-f="0"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></td><td class="sc0">0.52</td><td><select class="rin" data-f="1"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></td><td class="sc1">0.39</td><td><select class="rin" data-f="2"><option selected>1</option><option>2</option><option>3</option><option>4</option></select></td><td class="sc2">0.13</td></tr>
+          <tr data-cpm><td class="lf">Healthy-product innovation</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.13"></td><td><select class="rin" data-f="0"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></td><td class="sc0">0.39</td><td><select class="rin" data-f="1"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></td><td class="sc1">0.52</td><td><select class="rin" data-f="2"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></td><td class="sc2">0.26</td></tr>
+          <tr data-cpm><td class="lf">Market share</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.12"></td><td><select class="rin" data-f="0"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></td><td class="sc0">0.48</td><td><select class="rin" data-f="1"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></td><td class="sc1">0.36</td><td><select class="rin" data-f="2"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></td><td class="sc2">0.24</td></tr>
+          <tr data-cpm><td class="lf">Product diversification</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.12"></td><td><select class="rin" data-f="0"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></td><td class="sc0">0.24</td><td><select class="rin" data-f="1"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></td><td class="sc1">0.48</td><td><select class="rin" data-f="2"><option selected>1</option><option>2</option><option>3</option><option>4</option></select></td><td class="sc2">0.12</td></tr>
+          <tr data-cpm><td class="lf">Financial position</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.12"></td><td><select class="rin" data-f="0"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></td><td class="sc0">0.36</td><td><select class="rin" data-f="1"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></td><td class="sc1">0.48</td><td><select class="rin" data-f="2"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></td><td class="sc2">0.24</td></tr>
+          <tr data-cpm><td class="lf">Advertising</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.10"></td><td><select class="rin" data-f="0"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></td><td class="sc0">0.40</td><td><select class="rin" data-f="1"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></td><td class="sc1">0.30</td><td><select class="rin" data-f="2"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></td><td class="sc2">0.20</td></tr>
+          <tr class="tot"><td class="lf">Total</td><td id="cpm-wsum">1.00</td><td colspan="2" id="cpm-t0">3.51</td><td colspan="2" id="cpm-t1">3.37</td><td colspan="2" id="cpm-t2">1.75</td></tr>
+        </tbody>
+      </table>
+      <div class="sumbar">
+        <span class="sumchip ok" id="cpm-sumchip">Weights total 1.00 ✓</span>
+        <span class="sumchip neutral" id="cpm-winner">🏆 Coca-Cola leads (3.51)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 37 · TOOL: EFE INTERPRETER -->
+<section class="slide anim" data-title="Tool · Score Interpreter">
+  <div class="kicker">Interactive tool 09 <span class="lo">· what does the score mean?</span></div>
+  <div class="toolframe">
+    <div class="tool-top"><div class="dots"><i></i><i></i><i></i></div><div class="tname">EFE Total-Score Interpreter</div><div class="tbadge">Slide to read it</div></div>
+    <div class="tool-body" style="justify-content:center">
+      <div class="tool-hint" style="justify-content:center">👆 Drag to any total weighted score (1.0–4.0) to see what it signals. Coca-Cola's score from Tool 06 was <b>2.73</b>.</div>
+      <div style="max-width:700px; margin:0 auto; width:100%">
+        <div class="row" style="justify-content:space-between; align-items:baseline"><span class="note">Total weighted score</span><b id="int-val" style="font-size:34px; color:var(--yam-deep)">2.73</b></div>
+        <input type="range" min="1" max="4" step="0.01" value="2.73" id="int-slider">
+        <div class="gauge"><div class="gauge-mid"></div><div class="needle" id="int-needle"></div></div>
+        <div class="gauge-scale"><span>1.0 · weak</span><span>2.5 · average</span><span>4.0 · strong</span></div>
+        <div class="card mt16" id="int-verdict" style="text-align:center; padding:16px 20px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 38 · IMPLICATIONS -->
+<section class="slide anim" data-title="Implications">
+  <div class="kicker">Implications for strategists · Figure 3-4 <span class="lo">· the point of it all</span></div>
+  <h2 class="head">It all aims at <span class="accent">competitive advantage</span></h2>
+  <div class="two-col wide-right">
+    <div>
+      <p>The EFE and CPM exist to do one thing: help a firm <strong>gain and sustain competitive advantage</strong>. Expect real debate — "even some cussing" — over which factors make the cut, because they steer strategy and money.</p>
+      <p class="mt12">Be <strong>prescriptive, not descriptive</strong>. Don't just run the numbers — show how the factors point to where the firm should go.</p>
+    </div>
+    <div class="panel" style="display:flex; align-items:center; justify-content:center; background:linear-gradient(160deg,#FBF8EC,#EFE7CC)">
+      <svg viewBox="0 0 320 300" style="width:100%; max-width:300px">
+        <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7A5F25"/></marker></defs>
+        <circle cx="160" cy="150" r="52" fill="#7A5F25"/><text x="160" y="145" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">Competitive</text><text x="160" y="159" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">Advantage</text>
+        <rect x="112" y="12" width="96" height="40" rx="9" fill="#2A1B10"/><text x="160" y="30" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">Vision &amp;</text><text x="160" y="43" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">Mission</text>
+        <rect x="244" y="130" width="68" height="40" rx="9" fill="#574419"/><text x="278" y="148" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">Formulate</text><text x="278" y="160" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">(matrices)</text>
+        <rect x="178" y="248" width="80" height="40" rx="9" fill="#574419"/><text x="218" y="272" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">Implement</text>
+        <rect x="62" y="248" width="80" height="40" rx="9" fill="#574419"/><text x="102" y="266" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">Evaluate &amp;</text><text x="102" y="279" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">Adapt</text>
+        <rect x="8" y="130" width="66" height="40" rx="9" fill="#574419"/><text x="41" y="154" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">Gain</text>
+        <path d="M208 36 Q280 56 286 128" fill="none" stroke="#7A5F25" stroke-width="2.5" marker-end="url(#ah)"/>
+        <path d="M278 170 Q270 232 258 248" fill="none" stroke="#7A5F25" stroke-width="2.5" marker-end="url(#ah)"/>
+        <path d="M178 272 Q160 282 142 272" fill="none" stroke="#7A5F25" stroke-width="2.5" marker-end="url(#ah)"/>
+        <path d="M62 268 Q30 232 41 172" fill="none" stroke="#7A5F25" stroke-width="2.5" marker-end="url(#ah)"/>
+        <path d="M41 128 Q50 56 112 34" fill="none" stroke="#7A5F25" stroke-width="2.5" marker-end="url(#ah)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 39 · PINTEREST -->
+<section class="slide anim" data-title="Strategist · Silbermann">
+  <div class="kicker">Exemplary strategist <span class="lo">· reading the outside world</span></div>
+  <h2 class="head"><span class="accent">Ben Silbermann</span> &amp; Pinterest</h2>
+  <div class="two-col wide-right">
+    <div>
+      <p>The chapter's showcased strategist is outstanding at spotting external opportunities and threats. By 2018 Pinterest had become a "global gold mine of data" for advertisers — and chose to stay private to keep its strategies hidden from rivals.</p>
+      <div class="exq mt16" style="font-size:15px"><span class="co">On the external lens</span>Pinterest is "only beginning to understand" how social media impacts consumers' lives.</div>
+    </div>
+    <div class="stat-row" style="grid-template-columns:1fr 1fr">
+      <div class="stat"><div class="big">$13B</div><div class="lbl">Valuation by 2018</div></div>
+      <div class="stat"><div class="big">200M</div><div class="lbl">Users worldwide</div></div>
+      <div class="stat"><div class="big">110B</div><div class="lbl">Ideas "pinned"</div></div>
+      <div class="stat"><div class="big">~900</div><div class="lbl">Employees · stays private</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 40 · NETFLIX -->
+<section class="slide anim" data-title="Global Capsule · Netflix">
+  <div class="kicker">Global Capsule 3 <span class="lo">· the world is the market</span></div>
+  <h2 class="head">Fastest-growing? <span class="accent">Netflix.</span></h2>
+  <div class="two-col">
+    <div>
+      <p>Netflix pursues global expansion "with a vengeance" — adding <strong>4.45M international subscribers</strong> in a single quarter (Q3 2017). With the world heading toward 9.8B people by 2050, staying purely domestic is increasingly risky.</p>
+    </div>
+    <div class="panel-ink" style="display:flex; flex-direction:column; justify-content:center">
+      <h3 class="sub subdark">Turning a threat into strategy</h3>
+      <p style="color:#D8C3A8; font-size:15px">When content owners like Disney pulled toward their own streaming, Netflix mitigated the threat by spending <b style="color:#fff">$8B+ a year</b> on original content — out-investing Hulu, Amazon, and HBO and acquiring its own IP.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 41 · SAM'S CLUB CHINA -->
+<section class="slide anim" data-title="Mini-Case · Sam's Club">
+  <div class="kicker">Mini-case <span class="lo">· adapt to the external world</span></div>
+  <h2 class="head">Sam's Club is booming in <span class="accent">China</span></h2>
+  <div class="two-col wide-left">
+    <div>
+      <p>The same warehouse club that struggles to attract affluent U.S. shoppers <strong>thrives in China</strong> by reading local external forces — targeting affluent mothers, age 35–40, with trusted imported goods and high-quality food.</p>
+      <p class="mt12">Eggs are guaranteed under 12 days old with a scannable serial number. Stores sit in the wealthiest cities with the huge parking lots Chinese drivers prize.</p>
+    </div>
+    <div class="stat-row" style="grid-template-columns:1fr 1fr">
+      <div class="stat"><div class="big">3 of 5</div><div class="lbl">Top Sam's Clubs by sales are in China</div></div>
+      <div class="stat"><div class="big">2M</div><div class="lbl">Members in China</div></div>
+      <div class="stat"><div class="big">20→40</div><div class="lbl">Stores, 2018 → 2020</div></div>
+      <div class="stat"><div class="big">$0</div><div class="lbl">Costco competition (it isn't there)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 42 · SECTION: ASSIGNMENT 5 -->
+<section class="slide slide--section anim" data-title="Assignment 5" data-dark="1">
+  <div class="kicker">Part Two</div>
+  <div class="sec-num">A5</div>
+  <h2>Assignment 5 — The Coca-Cola EFE Matrix</h2>
+  <div class="sec-sub">One matrix, twenty factors: the ten best opportunities and ten most serious threats facing Coca-Cola — weighted, rated, and scored into a single number that drives every later analysis.</div>
+</section>
+
+<!-- 43 · THE BRIEF -->
+<section class="slide anim" data-title="The Brief">
+  <div class="kicker">Assignment 5 <span class="lo">· the brief</span></div>
+  <h2 class="head">What we were asked to do</h2>
+  <div class="two-col wide-left">
+    <div>
+      <p>Build a complete EFE Matrix for Coca-Cola with exactly <strong>10 opportunities and 10 threats</strong> — the <strong>best</strong> opportunities and <strong>most serious</strong> threats, not just two from each category.</p>
+      <div class="card mt16" style="padding:13px 18px; border-left:4px solid var(--yam)"><p style="font-size:14.5px"><b style="color:var(--ink)">Pick by importance, not by category.</b> The mix can be lopsided — maybe five economic threats and six demographic opportunities — whatever matters most to the industry.</p></div>
+    </div>
+    <div class="panel-yam" style="display:flex; flex-direction:column; justify-content:center">
+      <h3 class="sub" style="color:#fff">The opportunity trap</h3>
+      <p style="color:#FBE6D2; font-size:15.5px">An opportunity is <b style="color:#fff">not</b> something Coke could do. "Open a new store in Minnesota" is an action — a strategy.</p>
+      <div class="divider" style="background:rgba(255,255,255,.22); margin:12px 0"></div>
+      <p style="color:#FBE6D2; font-size:15px">A real opportunity is an external <b style="color:#fff">trend or fact</b> Coke could take advantage of — like "bottled water is now the #1 U.S. beverage category."</p>
+    </div>
+  </div>
+</section>
+
+<!-- 44 · THE TEMPLATE -->
+<section class="slide anim" data-title="The Template">
+  <div class="kicker">Assignment 5 · the tool <span class="lo">· strategyclub.com</span></div>
+  <h2 class="head">One matrix that feeds the rest</h2>
+  <div class="two-col">
+    <div>
+      <p>The free Excel <strong>strategic-planning template</strong> from strategyclub.com (<strong>version 17</strong>, not 16) automates the EFE: type each factor, weight, and rating into Part I and it computes the weighted scores and total.</p>
+      <div class="card mt16" style="padding:13px 18px; border-left:4px solid var(--bad)"><p style="font-size:14.5px"><b style="color:var(--ink)">Accuracy matters.</b> These same weights and ratings auto-generate the IE Matrix, SWOT, and QSPM in later assignments — so get them right now.</p></div>
+    </div>
+    <div class="panel" style="display:flex; flex-direction:column; justify-content:center">
+      <h3 class="sub">The EFE layout</h3>
+      <table class="matrix" style="font-size:12.5px">
+        <thead><tr><th class="lf">Section</th><th>Weight</th><th>Rating</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr class="band opp"><td colspan="4">10 Opportunities</td></tr>
+          <tr><td class="lf" style="color:var(--ink-faint)">listed high → low weight</td><td>0–1</td><td>1–4</td><td>W×R</td></tr>
+          <tr class="band thr"><td colspan="4">10 Threats</td></tr>
+          <tr><td class="lf" style="color:var(--ink-faint)">listed high → low weight</td><td>0–1</td><td>1–4</td><td>W×R</td></tr>
+          <tr class="tot"><td class="lf">Total</td><td>1.00</td><td></td><td>1.0–4.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 45 · COCA-COLA SNAPSHOT -->
+<section class="slide anim" data-title="Coca-Cola Snapshot">
+  <div class="kicker">Assignment 5 · the company <span class="lo">· why it needs a plan</span></div>
+  <h2 class="head">Coca-Cola at a glance</h2>
+  <div class="two-col wide-left">
+    <div>
+      <p>The world's largest beverage producer — over <strong>500 brands</strong> in <strong>200+ countries</strong>, with <strong>21 billion-dollar brands</strong>. Yet revenue has slid for nearly a decade as tastes shift away from soda.</p>
+      <div class="card mt16" style="padding:14px 18px; border-left:4px solid var(--bad)"><p style="font-size:15px"><b style="color:var(--ink)">The challenge:</b> a strong EFE shows how well Coke is reading and responding to all of this — the foundation for the strategic plan ahead.</p></div>
+    </div>
+    <div class="stat-row" style="grid-template-columns:1fr 1fr">
+      <div class="stat"><div class="big">$35.4B</div><div class="lbl">2017 revenue — down 15%</div></div>
+      <div class="stat"><div class="big">−81%</div><div class="lbl">Net income drop in 2017</div></div>
+      <div class="stat"><div class="big">81%</div><div class="lbl">Of case volume sold outside the U.S.</div></div>
+      <div class="stat"><div class="big">72</div><div class="lbl">Currencies it operates in</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 46 · 10 OPPORTUNITIES (1-5) -->
+<section class="slide anim" data-title="10 Opportunities · 1–5">
+  <div class="kicker">The EFE · opportunities <span class="lo">· best 10, ranked by weight</span></div>
+  <h2 class="head">↑ Ten opportunities <span style="font-size:24px; color:var(--ink-faint)">(1 of 2)</span></h2>
+  <div class="body-wrap">
+    <div style="display:flex; flex-direction:column; gap:9px; flex:1; justify-content:center">
+      <div class="card" style="display:flex; gap:12px; align-items:center; padding:10px 15px"><div style="flex:none; width:32px; height:32px; border-radius:8px; background:var(--good); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center">O1</div><div style="flex:1; font-size:13.5px; color:var(--ink); line-height:1.3">Bottled water overtook soda as the <b>largest U.S. beverage category</b> by volume (39+ gal per capita)</div><div style="flex:none; display:flex; gap:5px"><span style="font-size:11px; font-weight:800; background:#EDE4C6; border-radius:7px; padding:3px 8px; color:var(--ink)">W .07</span><span style="font-size:11px; font-weight:800; background:var(--good-bg); border-radius:7px; padding:3px 8px; color:var(--good)">R 3</span></div></div>
+      <div class="card" style="display:flex; gap:12px; align-items:center; padding:10px 15px"><div style="flex:none; width:32px; height:32px; border-radius:8px; background:var(--good); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center">O2</div><div style="flex:1; font-size:13.5px; color:var(--ink); line-height:1.3">Sparkling water surged <b>20%+</b>; flavored sparkling water grew <b>15% to $2.4B</b> (2017)</div><div style="flex:none; display:flex; gap:5px"><span style="font-size:11px; font-weight:800; background:#EDE4C6; border-radius:7px; padding:3px 8px; color:var(--ink)">W .06</span><span style="font-size:11px; font-weight:800; background:var(--good-bg); border-radius:7px; padding:3px 8px; color:var(--good)">R 2</span></div></div>
+      <div class="card" style="display:flex; gap:12px; align-items:center; padding:10px 15px"><div style="flex:none; width:32px; height:32px; border-radius:8px; background:var(--good); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center">O3</div><div style="flex:1; font-size:13.5px; color:var(--ink); line-height:1.3">Global runway: <b>81%</b> of volume already abroad; world population heading to <b>9.8B</b> by 2050</div><div style="flex:none; display:flex; gap:5px"><span style="font-size:11px; font-weight:800; background:#EDE4C6; border-radius:7px; padding:3px 8px; color:var(--ink)">W .06</span><span style="font-size:11px; font-weight:800; background:var(--good-bg); border-radius:7px; padding:3px 8px; color:var(--good)">R 4</span></div></div>
+      <div class="card" style="display:flex; gap:12px; align-items:center; padding:10px 15px"><div style="flex:none; width:32px; height:32px; border-radius:8px; background:var(--good); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center">O4</div><div style="flex:1; font-size:13.5px; color:var(--ink); line-height:1.3">Ready-to-drink <b>coffee sales rose 11%</b> in 2017 — a fast-growing category</div><div style="flex:none; display:flex; gap:5px"><span style="font-size:11px; font-weight:800; background:#EDE4C6; border-radius:7px; padding:3px 8px; color:var(--ink)">W .05</span><span style="font-size:11px; font-weight:800; background:var(--good-bg); border-radius:7px; padding:3px 8px; color:var(--good)">R 3</span></div></div>
+      <div class="card" style="display:flex; gap:12px; align-items:center; padding:10px 15px"><div style="flex:none; width:32px; height:32px; border-radius:8px; background:var(--good); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center">O5</div><div style="flex:1; font-size:13.5px; color:var(--ink); line-height:1.3">Flavored &amp; enhanced water sales up <b>12.3%</b> — health-driven demand</div><div style="flex:none; display:flex; gap:5px"><span style="font-size:11px; font-weight:800; background:#EDE4C6; border-radius:7px; padding:3px 8px; color:var(--ink)">W .05</span><span style="font-size:11px; font-weight:800; background:var(--good-bg); border-radius:7px; padding:3px 8px; color:var(--good)">R 2</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 47 · 10 OPPORTUNITIES (6-10) -->
+<section class="slide anim" data-title="10 Opportunities · 6–10">
+  <div class="kicker">The EFE · opportunities <span class="lo">· best 10, ranked by weight</span></div>
+  <h2 class="head">↑ Ten opportunities <span style="font-size:24px; color:var(--ink-faint)">(2 of 2)</span></h2>
+  <div class="body-wrap">
+    <div style="display:flex; flex-direction:column; gap:9px; flex:1; justify-content:center">
+      <div class="card" style="display:flex; gap:12px; align-items:center; padding:10px 15px"><div style="flex:none; width:32px; height:32px; border-radius:8px; background:var(--good); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center">O6</div><div style="flex:1; font-size:13.5px; color:var(--ink); line-height:1.3">Energy drinks up <b>4.8%</b>; Coke holds a <b>16.7% stake in Monster</b> for exposure</div><div style="flex:none; display:flex; gap:5px"><span style="font-size:11px; font-weight:800; background:#EDE4C6; border-radius:7px; padding:3px 8px; color:var(--ink)">W .04</span><span style="font-size:11px; font-weight:800; background:var(--good-bg); border-radius:7px; padding:3px 8px; color:var(--good)">R 3</span></div></div>
+      <div class="card" style="display:flex; gap:12px; align-items:center; padding:10px 15px"><div style="flex:none; width:32px; height:32px; border-radius:8px; background:var(--good); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center">O7</div><div style="flex:1; font-size:13.5px; color:var(--ink); line-height:1.3">Rising global disposable income as the economy grows <b>~3.6%</b> (2018–21)</div><div style="flex:none; display:flex; gap:5px"><span style="font-size:11px; font-weight:800; background:#EDE4C6; border-radius:7px; padding:3px 8px; color:var(--ink)">W .04</span><span style="font-size:11px; font-weight:800; background:var(--good-bg); border-radius:7px; padding:3px 8px; color:var(--good)">R 2</span></div></div>
+      <div class="card" style="display:flex; gap:12px; align-items:center; padding:10px 15px"><div style="flex:none; width:32px; height:32px; border-radius:8px; background:var(--good); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center">O8</div><div style="flex:1; font-size:13.5px; color:var(--ink); line-height:1.3">Bottled water volume rose <b>8.6%</b> (2016) versus −0.8% for soda</div><div style="flex:none; display:flex; gap:5px"><span style="font-size:11px; font-weight:800; background:#EDE4C6; border-radius:7px; padding:3px 8px; color:var(--ink)">W .03</span><span style="font-size:11px; font-weight:800; background:var(--good-bg); border-radius:7px; padding:3px 8px; color:var(--good)">R 2</span></div></div>
+      <div class="card" style="display:flex; gap:12px; align-items:center; padding:10px 15px"><div style="flex:none; width:32px; height:32px; border-radius:8px; background:var(--good); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center">O9</div><div style="flex:1; font-size:13.5px; color:var(--ink); line-height:1.3">U.S. corporate <b>tax rate cut to ~21%</b> (2018) lifts after-tax profit</div><div style="flex:none; display:flex; gap:5px"><span style="font-size:11px; font-weight:800; background:#EDE4C6; border-radius:7px; padding:3px 8px; color:var(--ink)">W .03</span><span style="font-size:11px; font-weight:800; background:var(--good-bg); border-radius:7px; padding:3px 8px; color:var(--good)">R 3</span></div></div>
+      <div class="card" style="display:flex; gap:12px; align-items:center; padding:10px 15px"><div style="flex:none; width:32px; height:32px; border-radius:8px; background:var(--good); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center">O10</div><div style="flex:1; font-size:13.5px; color:var(--ink); line-height:1.3">U.S. online retail grew <b>24%</b> (2017) — new e-commerce &amp; click-and-collect channels</div><div style="flex:none; display:flex; gap:5px"><span style="font-size:11px; font-weight:800; background:#EDE4C6; border-radius:7px; padding:3px 8px; color:var(--ink)">W .03</span><span style="font-size:11px; font-weight:800; background:var(--good-bg); border-radius:7px; padding:3px 8px; color:var(--good)">R 2</span></div></div>
+    </div>
+    <p class="note mt12" style="text-align:center">Opportunity weights sum to <b style="color:var(--yam-deep)">0.46</b> · weighted score <b style="color:var(--yam-deep)">1.23</b></p>
+  </div>
+</section>
+
+<!-- 48 · 10 THREATS (1-5) -->
+<section class="slide anim" data-title="10 Threats · 1–5">
+  <div class="kicker">The EFE · threats <span class="lo">· most serious 10, ranked by weight</span></div>
+  <h2 class="head">↓ Ten threats <span style="font-size:24px; color:var(--ink-faint)">(1 of 2)</span></h2>
+  <div class="body-wrap">
+    <div style="display:flex; flex-direction:column; gap:9px; flex:1; justify-content:center">
+      <div class="card" style="display:flex; gap:12px; align-items:center; padding:10px 15px"><div style="flex:none; width:32px; height:32px; border-radius:8px; background:var(--bad); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center">T1</div><div style="flex:1; font-size:13.5px; color:var(--ink); line-height:1.3">U.S. soda volume has fallen <b>12 straight years</b>; diet soda <b>−34%</b> since 2005</div><div style="flex:none; display:flex; gap:5px"><span style="font-size:11px; font-weight:800; background:#EDE4C6; border-radius:7px; padding:3px 8px; color:var(--ink)">W .08</span><span style="font-size:11px; font-weight:800; background:var(--bad-bg); border-radius:7px; padding:3px 8px; color:var(--bad)">R 2</span></div></div>
+      <div class="card" style="display:flex; gap:12px; align-items:center; padding:10px 15px"><div style="flex:none; width:32px; height:32px; border-radius:8px; background:var(--bad); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center">T2</div><div style="flex:1; font-size:13.5px; color:var(--ink); line-height:1.3">Soda taxes spreading (Philly, Seattle, Mexico) — Mexican soda sales fell <b>12%</b></div><div style="flex:none; display:flex; gap:5px"><span style="font-size:11px; font-weight:800; background:#EDE4C6; border-radius:7px; padding:3px 8px; color:var(--ink)">W .07</span><span style="font-size:11px; font-weight:800; background:var(--bad-bg); border-radius:7px; padding:3px 8px; color:var(--bad)">R 2</span></div></div>
+      <div class="card" style="display:flex; gap:12px; align-items:center; padding:10px 15px"><div style="flex:none; width:32px; height:32px; border-radius:8px; background:var(--bad); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center">T3</div><div style="flex:1; font-size:13.5px; color:var(--ink); line-height:1.3">Rising health &amp; anti-sugar sentiment and obesity concerns cut demand for sugary drinks</div><div style="flex:none; display:flex; gap:5px"><span style="font-size:11px; font-weight:800; background:#EDE4C6; border-radius:7px; padding:3px 8px; color:var(--ink)">W .07</span><span style="font-size:11px; font-weight:800; background:var(--bad-bg); border-radius:7px; padding:3px 8px; color:var(--bad)">R 3</span></div></div>
+      <div class="card" style="display:flex; gap:12px; align-items:center; padding:10px 15px"><div style="flex:none; width:32px; height:32px; border-radius:8px; background:var(--bad); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center">T4</div><div style="flex:1; font-size:13.5px; color:var(--ink); line-height:1.3">Fierce rivalry: <b>PepsiCo ($63.5B)</b> and the new <b>Keurig–Dr Pepper</b> giant</div><div style="flex:none; display:flex; gap:5px"><span style="font-size:11px; font-weight:800; background:#EDE4C6; border-radius:7px; padding:3px 8px; color:var(--ink)">W .06</span><span style="font-size:11px; font-weight:800; background:var(--bad-bg); border-radius:7px; padding:3px 8px; color:var(--bad)">R 3</span></div></div>
+      <div class="card" style="display:flex; gap:12px; align-items:center; padding:10px 15px"><div style="flex:none; width:32px; height:32px; border-radius:8px; background:var(--bad); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center">T5</div><div style="flex:1; font-size:13.5px; color:var(--ink); line-height:1.3">Currency risk across <b>72 currencies</b>; dollar near a 3-year low erodes revenue</div><div style="flex:none; display:flex; gap:5px"><span style="font-size:11px; font-weight:800; background:#EDE4C6; border-radius:7px; padding:3px 8px; color:var(--ink)">W .05</span><span style="font-size:11px; font-weight:800; background:var(--bad-bg); border-radius:7px; padding:3px 8px; color:var(--bad)">R 3</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 49 · 10 THREATS (6-10) -->
+<section class="slide anim" data-title="10 Threats · 6–10">
+  <div class="kicker">The EFE · threats <span class="lo">· most serious 10, ranked by weight</span></div>
+  <h2 class="head">↓ Ten threats <span style="font-size:24px; color:var(--ink-faint)">(2 of 2)</span></h2>
+  <div class="body-wrap">
+    <div style="display:flex; flex-direction:column; gap:9px; flex:1; justify-content:center">
+      <div class="card" style="display:flex; gap:12px; align-items:center; padding:10px 15px"><div style="flex:none; width:32px; height:32px; border-radius:8px; background:var(--bad); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center">T6</div><div style="flex:1; font-size:13.5px; color:var(--ink); line-height:1.3">Rising raw-material costs (sugar, aluminum, PET) squeeze margins</div><div style="flex:none; display:flex; gap:5px"><span style="font-size:11px; font-weight:800; background:#EDE4C6; border-radius:7px; padding:3px 8px; color:var(--ink)">W .05</span><span style="font-size:11px; font-weight:800; background:var(--bad-bg); border-radius:7px; padding:3px 8px; color:var(--bad)">R 2</span></div></div>
+      <div class="card" style="display:flex; gap:12px; align-items:center; padding:10px 15px"><div style="flex:none; width:32px; height:32px; border-radius:8px; background:var(--bad); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center">T7</div><div style="flex:1; font-size:13.5px; color:var(--ink); line-height:1.3">Online shopping erodes <b>impulse buying</b> — about <b>30%</b> of beverage sales</div><div style="flex:none; display:flex; gap:5px"><span style="font-size:11px; font-weight:800; background:#EDE4C6; border-radius:7px; padding:3px 8px; color:var(--ink)">W .04</span><span style="font-size:11px; font-weight:800; background:var(--bad-bg); border-radius:7px; padding:3px 8px; color:var(--bad)">R 2</span></div></div>
+      <div class="card" style="display:flex; gap:12px; align-items:center; padding:10px 15px"><div style="flex:none; width:32px; height:32px; border-radius:8px; background:var(--bad); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center">T8</div><div style="flex:1; font-size:13.5px; color:var(--ink); line-height:1.3">Public-health lobbying &amp; warning-label pressure (industry spent <b>~$70M</b>, 2009–16)</div><div style="flex:none; display:flex; gap:5px"><span style="font-size:11px; font-weight:800; background:#EDE4C6; border-radius:7px; padding:3px 8px; color:var(--ink)">W .04</span><span style="font-size:11px; font-weight:800; background:var(--bad-bg); border-radius:7px; padding:3px 8px; color:var(--bad)">R 2</span></div></div>
+      <div class="card" style="display:flex; gap:12px; align-items:center; padding:10px 15px"><div style="flex:none; width:32px; height:32px; border-radius:8px; background:var(--bad); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center">T9</div><div style="flex:1; font-size:13.5px; color:var(--ink); line-height:1.3">Plastic backlash — Coke produces <b>~110M bottles/yr</b> ending in landfills &amp; oceans</div><div style="flex:none; display:flex; gap:5px"><span style="font-size:11px; font-weight:800; background:#EDE4C6; border-radius:7px; padding:3px 8px; color:var(--ink)">W .04</span><span style="font-size:11px; font-weight:800; background:var(--bad-bg); border-radius:7px; padding:3px 8px; color:var(--bad)">R 3</span></div></div>
+      <div class="card" style="display:flex; gap:12px; align-items:center; padding:10px 15px"><div style="flex:none; width:32px; height:32px; border-radius:8px; background:var(--bad); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center">T10</div><div style="flex:1; font-size:13.5px; color:var(--ink); line-height:1.3"><b>Brexit</b> and unstable political conditions in key international markets create demand risk</div><div style="flex:none; display:flex; gap:5px"><span style="font-size:11px; font-weight:800; background:#EDE4C6; border-radius:7px; padding:3px 8px; color:var(--ink)">W .04</span><span style="font-size:11px; font-weight:800; background:var(--bad-bg); border-radius:7px; padding:3px 8px; color:var(--bad)">R 2</span></div></div>
+    </div>
+    <p class="note mt12" style="text-align:center">Threat weights sum to <b style="color:var(--yam-deep)">0.54</b> · weighted score <b style="color:var(--yam-deep)">1.30</b></p>
+  </div>
+</section>
+
+<!-- TOOL: COCA-COLA FACTOR QUIZ (tool 10) -->
+<section class="slide anim" data-title="Tool · Factor Quiz">
+  <div class="kicker">Interactive tool 10 <span class="lo">· opportunity, threat — or strategy?</span></div>
+  <div class="toolframe">
+    <div class="tool-top"><div class="dots"><i></i><i></i><i></i></div><div class="tname">Coca-Cola Factor Quiz</div><div class="tbadge">Sort it</div></div>
+    <div class="tool-body" style="justify-content:center">
+      <div class="tool-hint" style="justify-content:center">👆 Before assembling the matrix, make sure every item is really a SWOT factor. Classify each one — watch for <b>strategies</b> sneaking in.</div>
+      <div class="scorebar" style="justify-content:center">
+        <span class="sc">Item <b id="cf-qnum">1</b> / <span id="cf-total">10</span></span>
+        <span class="sc">Score <b id="cf-score">0</b></span>
+      </div>
+      <div class="mcq" style="max-width:800px; margin:0 auto; width:100%">
+        <div class="q" id="cf-q" style="text-align:center">Loading…</div>
+        <div class="mc-opts" style="grid-template-columns:1fr 1fr 1fr">
+          <button class="mc-opt" data-cf="opp" style="text-align:center">↑ Opportunity</button>
+          <button class="mc-opt" data-cf="threat" style="text-align:center">↓ Threat</button>
+          <button class="mc-opt" data-cf="strategy" style="text-align:center">⚙ Not SWOT (a strategy)</button>
+        </div>
+        <div class="feedline" id="cf-feed" style="text-align:center"></div>
+        <div class="center" style="margin-top:6px"><button class="btn sm" id="cf-next" style="display:none">Next →</button><button class="btn dark sm" id="cf-restart" style="display:none">Play again</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 50 · TOOL: FULL EFE MATRIX -->
+<section class="slide anim" data-title="Tool · Full EFE Matrix">
+  <div class="kicker">Interactive tool 11 <span class="lo">· the assignment deliverable</span></div>
+  <div class="toolframe">
+    <div class="tool-top"><div class="dots"><i></i><i></i><i></i></div><div class="tname">Coca-Cola EFE Matrix · 10 Opportunities + 10 Threats</div><div class="tbadge">Edit &amp; recompute</div></div>
+    <div class="tool-body">
+      <div class="tool-hint">👆 The full deliverable. Change any <b>weight</b> or <b>rating</b> — scores and the total recompute live. Weights must sum to <b>1.00</b>.</div>
+      <table class="matrix" id="efe2-table" style="font-size:12px">
+        <thead><tr><th class="lf">Key external factor</th><th>Weight</th><th>Rating</th><th>Score</th></tr></thead>
+        <tbody>
+          <tr class="band opp"><td colspan="4">Opportunities</td></tr>
+          <tr data-efe2><td class="lf">Bottled water = largest U.S. beverage category by volume</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.07"></td><td><select class="rin"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></td><td class="wscore">0.21</td></tr>
+          <tr data-efe2><td class="lf">Sparkling water +20%; flavored +15% to $2.4B</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.06"></td><td><select class="rin"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></td><td class="wscore">0.12</td></tr>
+          <tr data-efe2><td class="lf">Global runway — 81% of volume abroad; pop. → 9.8B by 2050</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.06"></td><td><select class="rin"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></td><td class="wscore">0.24</td></tr>
+          <tr data-efe2><td class="lf">Ready-to-drink coffee sales +11% (2017)</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.05"></td><td><select class="rin"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></td><td class="wscore">0.15</td></tr>
+          <tr data-efe2><td class="lf">Flavored &amp; enhanced water +12.3%</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.05"></td><td><select class="rin"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></td><td class="wscore">0.10</td></tr>
+          <tr data-efe2><td class="lf">Energy drinks +4.8%; owns 16.7% of Monster</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.04"></td><td><select class="rin"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></td><td class="wscore">0.12</td></tr>
+          <tr data-efe2><td class="lf">Rising global disposable income (~3.6% growth)</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.04"></td><td><select class="rin"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></td><td class="wscore">0.08</td></tr>
+          <tr data-efe2><td class="lf">Bottled water volume +8.6% (2016)</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.03"></td><td><select class="rin"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></td><td class="wscore">0.06</td></tr>
+          <tr data-efe2><td class="lf">U.S. corporate tax rate cut to ~21% (2018)</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.03"></td><td><select class="rin"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></td><td class="wscore">0.09</td></tr>
+          <tr data-efe2><td class="lf">U.S. online retail +24% — new e-commerce channels</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.03"></td><td><select class="rin"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></td><td class="wscore">0.06</td></tr>
+          <tr class="band thr"><td colspan="4">Threats</td></tr>
+          <tr data-efe2><td class="lf">U.S. soda volume down 12 straight years; diet −34% since 2005</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.08"></td><td><select class="rin"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></td><td class="wscore">0.16</td></tr>
+          <tr data-efe2><td class="lf">Soda taxes spreading; Mexico sales −12%</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.07"></td><td><select class="rin"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></td><td class="wscore">0.14</td></tr>
+          <tr data-efe2><td class="lf">Health / anti-sugar sentiment &amp; obesity concerns</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.07"></td><td><select class="rin"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></td><td class="wscore">0.21</td></tr>
+          <tr data-efe2><td class="lf">Rivalry — PepsiCo ($63.5B) + Keurig–Dr Pepper</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.06"></td><td><select class="rin"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></td><td class="wscore">0.18</td></tr>
+          <tr data-efe2><td class="lf">FX risk — 72 currencies; dollar near 3-year low</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.05"></td><td><select class="rin"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></td><td class="wscore">0.15</td></tr>
+          <tr data-efe2><td class="lf">Rising input costs (sugar, aluminum, PET)</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.05"></td><td><select class="rin"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></td><td class="wscore">0.10</td></tr>
+          <tr data-efe2><td class="lf">Online shopping erodes ~30% impulse buying</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.04"></td><td><select class="rin"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></td><td class="wscore">0.08</td></tr>
+          <tr data-efe2><td class="lf">Public-health lobbying &amp; warning-label pressure</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.04"></td><td><select class="rin"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></td><td class="wscore">0.08</td></tr>
+          <tr data-efe2><td class="lf">Plastic backlash — ~110M bottles/yr in landfills</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.04"></td><td><select class="rin"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></td><td class="wscore">0.12</td></tr>
+          <tr data-efe2><td class="lf">Brexit &amp; political instability in key markets</td><td><input class="win" type="number" min="0" max="1" step="0.01" value="0.04"></td><td><select class="rin"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></td><td class="wscore">0.08</td></tr>
+          <tr class="tot"><td class="lf">Total EFE Score</td><td id="efe2-wsum">1.00</td><td></td><td id="efe2-total">2.53</td></tr>
+        </tbody>
+      </table>
+      <div class="sumbar">
+        <span class="sumchip ok" id="efe2-sumchip">Weights total 1.00 ✓</span>
+        <span class="sumchip neutral" id="efe2-totchip">Total EFE score: 2.53</span>
+        <span class="note" id="efe2-verdict" style="flex:1; min-width:220px"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 51 · READING THE SCORE -->
+<section class="slide anim" data-title="Reading the Score">
+  <div class="kicker">The result <span class="lo">· what 2.53 means</span></div>
+  <h2 class="head">Coca-Cola scores <span class="accent">2.53</span></h2>
+  <div class="two-col wide-left">
+    <div>
+      <p>At <strong>2.53</strong>, Coca-Cola sits just above the <strong>2.5 midpoint</strong> — responding to its opportunities and threats slightly <strong>above average</strong>, but with real room to improve (the maximum is 4.0).</p>
+      <p class="mt12">Its strongest responses are <strong>global expansion</strong> (rating 4) and the <strong>low/no-sugar pivot</strong> (rating 3); its weakest are the <strong>soda decline</strong> and <strong>soda taxes</strong> (rating 2), where strategy still lags.</p>
+    </div>
+    <div class="panel-ink" style="display:flex; flex-direction:column; justify-content:center">
+      <h3 class="sub subdark">This number travels</h3>
+      <p style="color:#D8C3A8; font-size:15px">The EFE total and its factors don't stop here — in the template they feed the <b style="color:#fff">IE Matrix</b>, the <b style="color:#fff">SWOT</b>, and the <b style="color:#fff">QSPM</b> in later assignments. Accurate weights and ratings now keep every later analysis honest.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 52 · TAKEAWAYS -->
+<section class="slide anim" data-title="Takeaways">
+  <div class="kicker">EFE summary <span class="lo">· what to remember</span></div>
+  <h2 class="head">Five things to remember</h2>
+  <div class="body-wrap">
+    <div style="display:flex; flex-direction:column; gap:10px; flex:1; justify-content:center">
+      <div class="card" style="display:flex; gap:16px; align-items:center; padding:15px 20px"><div style="font-size:25px; font-weight:800; color:var(--eco); font-family:var(--serif); width:30px">1</div><div><b style="color:var(--ink)">Ten and ten.</b> <span style="color:var(--ink-soft)">Pick the 10 best opportunities and 10 most serious threats — by importance, not evenly across categories.</span></div></div>
+      <div class="card" style="display:flex; gap:16px; align-items:center; padding:15px 20px"><div style="font-size:25px; font-weight:800; color:var(--scde); font-family:var(--serif); width:30px">2</div><div><b style="color:var(--ink)">Weights sum to 1.00.</b> <span style="color:var(--ink-soft)">Industry-based importance; the most important factors get the highest weights — list each group high → low.</span></div></div>
+      <div class="card" style="display:flex; gap:16px; align-items:center; padding:15px 20px"><div style="font-size:25px; font-weight:800; color:var(--pol); font-family:var(--serif); width:30px">3</div><div><b style="color:var(--ink)">Ratings are 1–4, company-based.</b> <span style="color:var(--ink-soft)">How well Coke responds — 4 superior, 1 poor. Both opportunities and threats can score any value.</span></div></div>
+      <div class="card" style="display:flex; gap:16px; align-items:center; padding:15px 20px"><div style="font-size:25px; font-weight:800; color:var(--tech); font-family:var(--serif); width:30px">4</div><div><b style="color:var(--ink)">Total tells the story.</b> <span style="color:var(--ink-soft)">Above 2.5 = responding well; below = strategy needs work. Coca-Cola lands at 2.53.</span></div></div>
+      <div class="card" style="display:flex; gap:16px; align-items:center; padding:15px 20px"><div style="font-size:25px; font-weight:800; color:var(--comp); font-family:var(--serif); width:30px">5</div><div><b style="color:var(--ink)">Opportunities aren't actions.</b> <span style="color:var(--ink-soft)">List external trends Coke can't control — never "open a store in Minnesota." Bring the data.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 53 · THANK YOU -->
+<section class="slide slide--section anim" data-title="Thank You" data-dark="1">
+  <div class="kicker">Fin</div>
+  <h2 style="font-size:64px">Thank you.</h2>
+  <div class="sec-sub" style="margin-bottom:24px">Chapter 3 &amp; Assignment 5, made interactive. Every tool here runs right in the slides — no install, no code. Use ← → or the arrows to revisit any of the eleven.</div>
+  <div style="display:flex; gap:30px; flex-wrap:wrap">
+    <div class="m" style="border-left:3px solid var(--tan); padding-left:14px"><div style="font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:rgba(244,232,216,.55)">Prepared by</div><div style="font-size:17px; font-weight:700; color:#FBF1E2; margin-top:3px">Naomie Bambara · MGMT 497</div></div>
+    <div class="m" style="border-left:3px solid var(--tan); padding-left:14px"><div style="font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:rgba(244,232,216,.55)">Sources</div><div style="font-size:17px; font-weight:700; color:#FBF1E2; margin-top:3px">David 17e · Ch. 3 · strategyclub.com template v17</div></div>
+    <div class="m" style="border-left:3px solid var(--tan); padding-left:14px"><div style="font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:rgba(244,232,216,.55)">EFE total</div><div style="font-size:17px; font-weight:700; color:#FBF1E2; margin-top:3px">2.53 · slightly above average</div></div>
+  </div>
+</section>
+
+<!-- ===================== END SLIDES ===================== -->
+
+<!-- shared overlays -->
+<div class="stamp" id="stamp"><b id="stamp-n">01</b> / <span id="stamp-t">54</span></div>
+<div class="hint-toast" id="hint">Use <b>←</b> <b>→</b> keys or the arrows to move · press <b>F</b> for fullscreen</div>
+
+<!-- shared navigation footer -->
+<div class="footer" id="footer">
+  <div class="brandmark">MGMT 497 <span>· External Assessment</span></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="counter"><b id="cnum">01</b> / <span id="ctot">54</span></div>
+  <div class="navbtns">
+    <button id="prev" aria-label="Previous slide">‹</button>
+    <button id="next" aria-label="Next slide">›</button>
+    <button class="iconbtn" id="fs" aria-label="Toggle fullscreen">⛶</button>
+  </div>
+</div>
+
+  </div><!-- /stage -->
+</div><!-- /viewport -->
+
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s);};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+var pad=function(n){return n<10?'0'+n:''+n;};
+var byId=function(s){return document.getElementById(s);};
+
+/* ===== SCALE-TO-FIT ===== */
+var stage=$('#stage');
+function scaleStage(){ var sc=Math.min(window.innerWidth/1280, window.innerHeight/720); stage.style.transform='scale('+sc+')'; }
+window.addEventListener('resize',scaleStage); scaleStage();
+
+/* ===== NAVIGATION ===== */
+var slides=$$('.slide'), cur=0, LEN=slides.length;
+byId('ctot').textContent=pad(LEN); byId('stamp-t').textContent=pad(LEN);
+var footer=byId('footer'), stamp=byId('stamp');
+function update(){
+  var s=slides[cur];
+  byId('bar').style.width=((cur+1)/LEN*100)+'%';
+  byId('cnum').textContent=pad(cur+1); byId('stamp-n').textContent=pad(cur+1);
+  byId('prev').disabled=(cur===0); byId('next').disabled=(cur===LEN-1);
+  var dark=(s.dataset.dark==='1')||s.classList.contains('slide--section');
+  footer.classList.toggle('dark',dark); stamp.classList.toggle('dark',dark);
+  stamp.style.display=s.classList.contains('slide--title')?'none':'block';
+}
+function goTo(n){
+  n=Math.max(0,Math.min(LEN-1,n)); if(n===cur && slides[cur].classList.contains('active')){update();return;}
+  slides[cur].classList.remove('active'); cur=n;
+  var s=slides[cur]; s.classList.remove('anim'); void s.offsetWidth; s.classList.add('anim','active'); update();
+}
+byId('next').onclick=function(){goTo(cur+1);};
+byId('prev').onclick=function(){goTo(cur-1);};
+byId('fs').onclick=function(){ if(!document.fullscreenElement){ if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); } else { if(document.exitFullscreen) document.exitFullscreen(); } };
+document.addEventListener('keydown',function(e){
+  var t=e.target.tagName, inField=(t==='INPUT'||t==='TEXTAREA'||t==='SELECT');
+  if(inField && (e.key===' '||e.key==='ArrowLeft'||e.key==='ArrowRight'||e.key==='ArrowUp'||e.key==='ArrowDown')) return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();goTo(cur+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();goTo(cur-1);}
+  else if(e.key==='Home'){e.preventDefault();goTo(0);}
+  else if(e.key==='End'){e.preventDefault();goTo(LEN-1);}
+  else if(e.key==='f'||e.key==='F'){ byId('fs').click(); }
+});
+update();
+
+/* generic sorter for quiz-style tools */
+function sorter(o){
+  var i=0,score=0,answered=false;
+  byId(o.total).textContent=o.qs.length;
+  var opts=$$('['+o.attr+']');
+  function show(){ answered=false; var q=o.qs[i];
+    byId(o.qnum).textContent=i+1; byId(o.score).textContent=score;
+    byId(o.q).textContent=q.t; var fe=byId(o.feed); fe.textContent=''; fe.className='feedline';
+    byId(o.next).style.display='none'; byId(o.restart).style.display='none';
+    opts.forEach(function(b){ b.disabled=false; b.classList.remove('correct','wrong'); });
+  }
+  function finish(){ byId(o.restart).style.display='inline-block'; var fe=byId(o.feed);
+    fe.innerHTML='Final score: <b>'+score+' / '+o.qs.length+'</b>'; fe.className='feedline ok'; }
+  opts.forEach(function(b){ b.addEventListener('click',function(){
+    if(answered)return; answered=true; var q=o.qs[i], pick=b.getAttribute(o.attr);
+    opts.forEach(function(x){ x.disabled=true; if(x.getAttribute(o.attr)===q.a) x.classList.add('correct'); });
+    var fe=byId(o.feed);
+    if(pick===q.a){ score++; byId(o.score).textContent=score; fe.textContent='✓ '+q.e; fe.className='feedline ok'; }
+    else { b.classList.add('wrong'); fe.textContent='✗ '+q.e; fe.className='feedline no'; }
+    if(i<o.qs.length-1) byId(o.next).style.display='inline-block'; else finish();
+  }); });
+  byId(o.next).onclick=function(){ i++; show(); };
+  byId(o.restart).onclick=function(){ i=0;score=0; show(); };
+  show();
+}
+
+/* =========================================================
+   TOOL 01 — STRATEGY MODEL EXPLORER
+   ========================================================= */
+(function(){
+  var data={
+    vm:{t:"Vision & Mission",p:"The starting line — vision and mission statements set the direction every later choice serves.",s:"Formulation",n:"2"},
+    ext:{t:"The External Assessment",p:"You are here. Scan the outside world for opportunities and threats — economic, social, political, technological, and competitive — and capture them in an EFE Matrix and CPM.",s:"Formulation",n:"3"},
+    int:{t:"The Internal Assessment",p:"Look inward at management, marketing, finance, operations, and IT to find strengths and weaknesses.",s:"Formulation",n:"4"},
+    act:{t:"Strategies in Action",p:"Define long-term objectives and the strategy types — integration, intensive, diversification, and defensive moves.",s:"Formulation",n:"5"},
+    choice:{t:"Strategy Analysis & Choice",p:"Use analytical matrices to generate, evaluate, and prioritize the best strategies to pursue.",s:"Formulation",n:"6"},
+    impl1:{t:"Implementing — Management & Marketing",p:"Turn strategy into action: annual objectives, structure, resource allocation, and marketing.",s:"Implementation",n:"7"},
+    impl2:{t:"Implementing — Finance & Accounting",p:"Fund the plan: projected statements, investment analysis, and the money side of execution.",s:"Implementation",n:"8"},
+    eval:{t:"Strategy Evaluation & Governance",p:"Measure results, monitor change, and take corrective action — with governance keeping it accountable.",s:"Evaluation",n:"9"},
+    ethics:{t:"Business Ethics, Sustainability & Social Responsibility",p:"A theme (Chapter 10) that wraps every stage — doing strategy responsibly toward people and planet.",s:"All stages",n:"10"},
+    global:{t:"Global & International Issues",p:"The other wrap-around theme (Chapter 11) — competing across borders and cultures.",s:"All stages",n:"11"}
+  };
+  var model=byId('mx-model'); if(!model) return; var last=null;
+  $$('[data-mx]',model).forEach(function(b){
+    b.addEventListener('click',function(){
+      var d=data[b.getAttribute('data-mx')]; if(!d) return;
+      byId('mx-h').textContent=d.t; byId('mx-p').textContent=d.p; byId('mx-stage').textContent=d.s; byId('mx-num').textContent=d.n;
+      if(last) last.style.outline=''; b.style.outline='3px solid #fff'; b.style.outlineOffset='2px'; last=b;
+    });
+  });
+})();
+
+/* =========================================================
+   TOOL 02 — EXTERNAL FORCES EXPLORER
+   ========================================================= */
+(function(){
+  var wheel=byId('fw-wheel'); if(!wheel) return;
+  var COL={eco:'var(--eco)',scde:'var(--scde)',pol:'var(--pol)',tech:'var(--tech)',comp:'var(--comp)'};
+  var data={
+    eco:{name:"Economic forces",desc:"Income, interest rates, inflation, the value of the dollar, and consumer spending — money moving through the economy.",
+      o:["Rising disposable income lifts beverage demand","Global growth ~3.6% opens new markets"],
+      t:["Dollar near a 3-year low across 72 currencies","Mexico's soda tax cut sales 12%"]},
+    scde:{name:"Social / Cultural / Demographic / Environment",desc:"How people live, age, and what they value — tastes, health, sustainability, and demographics.",
+      o:["Demand for healthier drinks booming (sparkling water +20%)","Global population passing 7.5B"],
+      t:["U.S. soda volume down 12 straight years","Diet soda −34% since 2005"]},
+    pol:{name:"Political / Legal / Governmental",desc:"Taxes, laws, tariffs, regulation, and political stability set the rules of the game.",
+      o:["Lower 2018 U.S. tax rate (~21%) frees cash","Stable trade terms aid expansion"],
+      t:["Spreading soda taxes (Philly, Seattle, Mexico)","Brexit and labeling/labor law shifts"]},
+    tech:{name:"Technological forces",desc:"AI, e-commerce, automation, analytics, and online reputation — the fastest-moving force.",
+      o:["Social media & e-commerce as new channels","AI & robotics can cut production costs"],
+      t:["Online shopping erodes ~30% impulse buying","A viral complaint can dent sales fast"]},
+    comp:{name:"Competitive forces",desc:"Rivals' strengths, weaknesses, objectives, and strategies — sized up through competitive intelligence.",
+      o:["Enter fast-growing categories (RTD coffee +11%)","Owns 16.7% of Monster — craft/energy push"],
+      t:["PepsiCo ($63.5B) and Keurig–Dr Pepper","Trade-secret leakage or imitation"]}
+  };
+  var info=byId('fw-info');
+  function render(key){
+    var d=data[key];
+    var html='<div class="ftag" style="color:'+COL[key]+'">'+key.toUpperCase()+' FORCES</div><h4>'+d.name+'</h4><p style="font-size:14.5px; color:var(--ink-soft); line-height:1.45">'+d.desc+'</p>';
+    html+='<div class="fcols"><div><div class="fcap o">↑ Opportunity examples</div><ul>';
+    d.o.forEach(function(x){ html+='<li class="o">'+x+'</li>'; });
+    html+='</ul></div><div><div class="fcap t">↓ Threat examples</div><ul>';
+    d.t.forEach(function(x){ html+='<li class="t">'+x+'</li>'; });
+    html+='</ul></div></div>';
+    info.innerHTML=html;
+  }
+  $$('[data-fw]',wheel).forEach(function(b){
+    b.addEventListener('click',function(){
+      $$('[data-fw]',wheel).forEach(function(x){x.classList.remove('sel');}); b.classList.add('sel');
+      render(b.getAttribute('data-fw'));
+    });
+  });
+  render('eco');
+})();
+
+/* =========================================================
+   TOOL 03 — AQCD FACTOR TESTER
+   ========================================================= */
+(function(){
+  var pick=byId('aq-pick'); if(!pick) return;
+  var F=[
+    {txt:"Bottled water sales rose 8.6% in 2016 and are projected to grow 8–9% annually, overtaking soda by volume.",a:1,q:1,c:1,d:1,note:"High quality — actionable, quantitative (8.6%), comparative (vs prior years), and divisional (the water category)."},
+    {txt:"Consumers are becoming more health-conscious.",a:1,q:0,c:0,d:0,note:"Low quality — true but vague. Add data: \u201CU.S. diet-soda sales fell a combined 34% since 2005.\u201D"},
+    {txt:"Coke revenue fell 15% to $35.4B in 2017 while net income dropped 81%.",a:1,q:1,c:1,d:0,note:"Strong, but consolidated — add a divisional angle (which segment or region drove the drop) for full AQCD."},
+    {txt:"A hurricane could hit.",a:0,q:0,c:0,d:0,note:"Reject — the textbook literally warns against this. Not actionable, not quantitative, not tied to the firm."},
+    {txt:"Sparkling water surged 20%+ in 2017; flavored sparkling water grew 15% to $2.4B.",a:1,q:1,c:1,d:1,note:"High quality — a clear, quantified, comparative, category-level opportunity."},
+    {txt:"The economy is doing well.",a:0,q:0,c:0,d:0,note:"Reject — too broad to guide any decision. Replace with a specific metric like GDP or disposable-income growth."}
+  ];
+  var CRIT=[{k:"Actionable",d:"Helps decide what to do"},{k:"Quantitative",d:"Has numbers, %, or $"},{k:"Comparative",d:"Shows change over time"},{k:"Divisional",d:"Ties to a product or region"}];
+  var picks=[false,false,false,false], revealed=false;
+  var optBox=byId('aq-opts');
+  CRIT.forEach(function(cr,i){
+    var o=document.createElement('div'); o.className='opt'; o.style.padding='9px 13px';
+    o.innerHTML='<div class="box" style="width:22px;height:22px">'+'ABCD'.charAt(i)+'</div><div class="lab">'+cr.k+'<b>'+cr.d+'</b></div>';
+    o.addEventListener('click',function(){ if(revealed)return; picks[i]=!picks[i]; o.classList.toggle('on',picks[i]); });
+    optBox.appendChild(o);
+  });
+  function load(){ byId('aq-stmt').textContent=F[+pick.value].txt; picks=[false,false,false,false]; revealed=false;
+    $$('.opt',optBox).forEach(function(o){o.classList.remove('on');}); byId('aq-result').style.display='none'; }
+  byId('aq-check').onclick=function(){
+    var f=F[+pick.value]; revealed=true; var truth=[f.a,f.q,f.c,f.d];
+    $$('.opt',optBox).forEach(function(o,i){ o.classList.toggle('on',!!truth[i]); });
+    var n=f.a+f.q+f.c+f.d, high=(n>=3);
+    var r=byId('aq-result'); r.style.display='block';
+    r.innerHTML='<div class="row" style="gap:12px; align-items:center"><div class="gradebadge" style="width:70px;height:70px;'+(high?'':'background:linear-gradient(150deg,#C0392B,#8c2018)')+'"><div class="g" style="font-size:26px">'+n+'/4</div><div class="gl">'+(high?'HIGH':'LOW')+'</div></div><div class="verdict" style="flex:1"><span class="v-title">'+(high?'High-quality factor':'Low-quality factor')+'</span>'+f.note+'</div></div>';
+  };
+  byId('aq-reset').onclick=load;
+  pick.addEventListener('change',load);
+  load();
+})();
+
+/* =========================================================
+   TOOL 04 — COMPETITIVE INTELLIGENCE SORTER
+   ========================================================= */
+(function(){
+  if(!byId('ci-q')) return;
+  sorter({ attr:'data-ci', q:'ci-q', feed:'ci-feed', score:'ci-score', qnum:'ci-qnum', total:'ci-total', next:'ci-next', restart:'ci-restart',
+    qs:[
+      {t:"Reverse-engineer a rival's product",a:"ethical",e:"Legal & standard practice."},
+      {t:"Wiretap a competitor's phone calls",a:"unethical",e:"Illegal — never acceptable."},
+      {t:"Read a rival's Form 10-K filing",a:"ethical",e:"Public information, fair game."},
+      {t:"Bribe an employee for trade secrets",a:"unethical",e:"Bribery is unethical and illegal."},
+      {t:"Survey a competitor's customers and suppliers",a:"ethical",e:"A common, legitimate CI method."},
+      {t:"Hack into a rival's computer systems",a:"unethical",e:"Computer hacking is a crime."},
+      {t:"Search owler.com and trade publications",a:"ethical",e:"Open sources — exactly what the book recommends."},
+      {t:"Conduct a fly-over of a rival's new plant",a:"ethical",e:"Listed by the authors as a legal CI tactic."},
+      {t:"Steal confidential internal documents",a:"unethical",e:"Theft of trade secrets — never."},
+      {t:"Hire a top executive away from a rival",a:"ethical",e:"Legal and common, though handled carefully."}
+    ]});
+})();
+
+/* =========================================================
+   TOOL 05 — PORTER'S FIVE FORCES ANALYZER
+   ========================================================= */
+(function(){
+  var rows=$$('[data-ff]'); if(!rows.length) return;
+  var WORD=['','Very weak','Weak','Moderate','Strong','Very strong'];
+  var LBL={rivalry:'ff-rivalry',entrants:'ff-entrants',subs:'ff-subs',supp:'ff-supp',buy:'ff-buy'};
+  function draw(){
+    var sum=0,n=0;
+    rows.forEach(function(r){ var v=+r.value; sum+=v; n++; var id=LBL[r.getAttribute('data-ff')]; if(byId(id)) byId(id).textContent=v+' · '+WORD[v]; });
+    var avg=sum/n, attr=6-avg;
+    var sc=byId('ff-score'); sc.textContent=attr.toFixed(1);
+    sc.style.color = attr>=3.5?'var(--good)':(attr>=2.5?'var(--comp)':'var(--bad)');
+    var title,body;
+    if(attr>=3.5){title='Attractive industry';body='Forces are mild — strong profit potential.';}
+    else if(attr>=2.8){title='Moderately attractive';body='Workable, but watch the strong forces.';}
+    else if(attr>=2.2){title='Challenging industry';body='Strong forces mean thin margins — differentiate to survive.';}
+    else {title='Unattractive industry';body='Brutal competition — profits are hard to hold.';}
+    byId('ff-verdict').innerHTML='<span class="v-title">'+title+'</span>'+body;
+  }
+  rows.forEach(function(r){ r.addEventListener('input',draw); });
+  draw();
+})();
+
+/* =========================================================
+   TOOL 06 — EFE MATRIX BUILDER
+   ========================================================= */
+(function(){
+  var table=byId('efe-table'); if(!table) return;
+  function recompute(){
+    var wsum=0, total=0;
+    $$('[data-efe]',table).forEach(function(row){
+      var w=parseFloat($('input.win',row).value)||0;
+      var r=parseInt($('select.rin',row).value,10)||0;
+      var sc=w*r; wsum+=w; total+=sc;
+      $('.wscore',row).textContent=sc.toFixed(2);
+    });
+    byId('efe-wsum').textContent=wsum.toFixed(2);
+    byId('efe-total').textContent=total.toFixed(2);
+    var chip=byId('efe-sumchip'), ok=Math.abs(wsum-1)<0.005;
+    chip.className='sumchip '+(ok?'ok':'bad');
+    chip.textContent = ok?'Weights total 1.00 ✓':('Weights total '+wsum.toFixed(2)+' — adjust to 1.00');
+    byId('efe-totchip').textContent='Total weighted score: '+total.toFixed(2);
+    var v;
+    if(total>2.5) v='Above the 2.5 average — Coke responds reasonably well to its environment, with clear room to improve.';
+    else if(total<2.5) v='Below the 2.5 average — strategies aren\u2019t capitalizing on opportunities or dodging threats well.';
+    else v='Right at the 2.5 average — responding about as well as a typical firm.';
+    byId('efe-verdict').textContent=v;
+  }
+  table.addEventListener('input',recompute);
+  table.addEventListener('change',recompute);
+  recompute();
+})();
+
+/* =========================================================
+   TOOL 07 — WEIGHT x RATING QUADRANT
+   ========================================================= */
+(function(){
+  var quad=byId('quad'); if(!quad) return;
+  $$('.qcell',quad).forEach(function(c){
+    c.addEventListener('click',function(){ c.classList.toggle('lit'); });
+  });
+})();
+
+/* =========================================================
+   TOOL 08 — CPM BUILDER
+   ========================================================= */
+(function(){
+  var table=byId('cpm-table'); if(!table) return;
+  var NAMES=['Coca-Cola','PepsiCo','Dr Pepper'];
+  function recompute(){
+    var wsum=0, tot=[0,0,0];
+    $$('[data-cpm]',table).forEach(function(row){
+      var w=parseFloat($('input.win',row).value)||0; wsum+=w;
+      for(var f=0;f<3;f++){
+        var sel=$('select.rin[data-f="'+f+'"]',row); var r=parseInt(sel.value,10)||0; var sc=w*r; tot[f]+=sc;
+        $('.sc'+f,row).textContent=sc.toFixed(2);
+      }
+    });
+    byId('cpm-wsum').textContent=wsum.toFixed(2);
+    for(var f=0;f<3;f++) byId('cpm-t'+f).textContent=tot[f].toFixed(2);
+    var chip=byId('cpm-sumchip'), ok=Math.abs(wsum-1)<0.005;
+    chip.className='sumchip '+(ok?'ok':'bad');
+    chip.textContent = ok?'Weights total 1.00 ✓':('Weights total '+wsum.toFixed(2)+' — adjust to 1.00');
+    var win=0; if(tot[1]>tot[win])win=1; if(tot[2]>tot[win])win=2;
+    byId('cpm-winner').textContent='🏆 '+NAMES[win]+' leads ('+tot[win].toFixed(2)+')';
+  }
+  table.addEventListener('input',recompute);
+  table.addEventListener('change',recompute);
+  recompute();
+})();
+
+/* =========================================================
+   TOOL 09 — EFE SCORE INTERPRETER
+   ========================================================= */
+(function(){
+  var sl=byId('int-slider'); if(!sl) return;
+  function draw(){
+    var v=parseFloat(sl.value); byId('int-val').textContent=v.toFixed(2);
+    byId('int-needle').style.left=((v-1)/3*100)+'%';
+    var title,body,bg,bd;
+    if(v<1.5){title='Very weak';body='Strategies are failing to respond to the environment — a new direction is likely needed.';}
+    else if(v<2.0){title='Weak';body='Below average — the firm isn\u2019t capitalizing on opportunities or dodging threats well.';}
+    else if(v<2.45){title='Below average';body='Room to respond better to external opportunities and threats.';}
+    else if(v<2.55){title='Average';body='Responding to opportunities and threats about as well as a typical firm.';}
+    else if(v<3.0){title='Above average';body='Responding well to the environment — keep improving.';}
+    else if(v<3.5){title='Strong';body='Capitalizing on opportunities and softening threats effectively.';}
+    else {title='Outstanding';body='Responding in a superior way to its opportunities and threats.';}
+    var c=byId('int-verdict');
+    var col = v<2.0?'var(--bad)':(v<2.55?'var(--comp)':'var(--good)');
+    c.style.borderTop='4px solid '+col;
+    c.innerHTML='<span class="v-title" style="color:'+col+'">'+title+' · '+v.toFixed(2)+'</span><span class="verdict">'+body+'</span>';
+  }
+  sl.addEventListener('input',draw);
+  draw();
+})();
+
+/* =========================================================
+   TOOL 10 — COCA-COLA FACTOR QUIZ
+   ========================================================= */
+(function(){
+  if(!byId('cf-q')) return;
+  sorter({ attr:'data-cf', q:'cf-q', feed:'cf-feed', score:'cf-score', qnum:'cf-qnum', total:'cf-total', next:'cf-next', restart:'cf-restart',
+    qs:[
+      {t:"Bottled water sales are rising 8–9% a year",a:"opp",e:"An external trend Coke could take advantage of — an opportunity."},
+      {t:"Build two new bottling plants in Europe",a:"strategy",e:"That's an action Coke takes — a strategy, not a SWOT factor."},
+      {t:"Mexico's soda tax cut soda sales 12%",a:"threat",e:"A harmful external force Coke can't control — a threat."},
+      {t:"Acquire a struggling craft-soda brand",a:"strategy",e:"Buying a rival is a strategy, never a SWOT opportunity."},
+      {t:"The U.S. population keeps growing",a:"opp",e:"More potential consumers — an external opportunity."},
+      {t:"Online shopping erodes ~30% of impulse beverage sales",a:"threat",e:"An external shift working against Coke — a threat."},
+      {t:"Launch a new sugar-free flavor",a:"strategy",e:"A product action Coke takes — a strategy, not a factor."},
+      {t:"The dollar trades near a 3-year low across 72 currencies",a:"threat",e:"Currency risk Coke can't control — a threat."},
+      {t:"Ready-to-drink coffee is growing 11% a year",a:"opp",e:"A growing category Coke could enter — an opportunity."},
+      {t:"Rising health consciousness is reducing soda demand",a:"threat",e:"A social trend hurting Coke's core product — a threat."}
+    ]});
+})();
+
+/* =========================================================
+   TOOL 11 — FULL EFE MATRIX (10 opportunities + 10 threats)
+   ========================================================= */
+(function(){
+  var table=byId('efe2-table'); if(!table) return;
+  function recompute(){
+    var wsum=0, total=0;
+    $$('[data-efe2]',table).forEach(function(row){
+      var w=parseFloat($('input.win',row).value)||0;
+      var r=parseInt($('select.rin',row).value,10)||0;
+      var sc=w*r; wsum+=w; total+=sc;
+      $('.wscore',row).textContent=sc.toFixed(2);
+    });
+    byId('efe2-wsum').textContent=wsum.toFixed(2);
+    byId('efe2-total').textContent=total.toFixed(2);
+    var chip=byId('efe2-sumchip'), ok=Math.abs(wsum-1)<0.005;
+    chip.className='sumchip '+(ok?'ok':'bad');
+    chip.textContent = ok?'Weights total 1.00 \u2713':('Weights total '+wsum.toFixed(2)+' \u2014 adjust to 1.00');
+    byId('efe2-totchip').textContent='Total EFE score: '+total.toFixed(2);
+    var v;
+    if(total>2.5) v='Above the 2.5 average \u2014 Coca-Cola responds reasonably well to its environment, with room to improve.';
+    else if(total<2.5) v='Below the 2.5 average \u2014 strategies aren\u2019t capitalizing on opportunities or dodging threats well.';
+    else v='Right at the 2.5 average \u2014 responding about as well as a typical firm.';
+    byId('efe2-verdict').textContent=v;
+  }
+  table.addEventListener('input',recompute);
+  table.addEventListener('change',recompute);
+  recompute();
+})();
+
+})();
+</script>
+</body>
+</html>
